@@ -8,18 +8,20 @@
     <meta name="keywords" content="تسبيحة, tasbeha, هاند ميد, ملابس مرسومة, عبايات فنية, فساتين هاند ميد, إسكارف مطرز, أزياء مصرية, handmade fashion egypt">
     
     <!-- Open Graph / Social -->
+    <link rel="canonical" href="https://tasbeha.vercel.app/">
+    <meta property="og:url" content="https://tasbeha.vercel.app/">
     <meta property="og:type" content="website">
     <meta property="og:title" content="تسبيحة | Tasbeha - أزياء هاند ميد وفن ترتديه">
     <meta property="og:description" content="براند مصري للأزياء الهاند ميد. فساتين مرسومة يدوياً، عبايات فنية، إسكارفات مطرزة. كل قطعة لوحة فنية فريدة.">
-    <meta property="og:image" content="products/product-57.jpg">
-    <meta property="og:image:width" content="600">
+    <meta property="og:image" content="https://tasbeha.vercel.app/products/product-57.jpg">
+    <meta property="og:image:width" content="599">
     <meta property="og:image:height" content="800">
     <meta property="og:locale" content="ar_EG">
     <meta property="og:site_name" content="تسبيحة - Tasbeha">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="تسبيحة | Tasbeha - أزياء هاند ميد وفن ترتديه">
     <meta name="twitter:description" content="براند مصري للأزياء الهاند ميد. فساتين مرسومة يدوياً، عبايات فنية، إسكارفات مطرزة. كل قطعة لوحة فنية فريدة.">
-    <meta name="twitter:image" content="products/product-57.jpg">
+    <meta name="twitter:image" content="https://tasbeha.vercel.app/products/product-57.jpg">
     <meta name="theme-color" content="#c4693e">
     <link rel="icon" type="image/jpeg" href="logo.jpg">
     
@@ -340,7 +342,7 @@
                     <div class="relative mx-auto max-w-md">
                         <!-- Main Card -->
                         <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white aspect-[3/4] relative group">
-                            <img src="products/product-57.jpg" alt="فستان هاند ميد تسبيحة" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <img src="products/product-57.jpg" width="599" height="800" fetchpriority="high" alt="فستان هاند ميد تسبيحة" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                             <div class="absolute bottom-5 right-5 left-5 text-white">
                                 <span class="bg-brand-500 text-white text-[11px] font-bold px-3 py-1 rounded-full inline-block mb-2">أيقونة تسبيحة</span>
@@ -386,7 +388,7 @@
                 <!-- Dresses -->
                 <div @click="filterCategory('dresses')" 
                      class="group relative rounded-2xl overflow-hidden aspect-[4/5] cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
-                    <img src="products/product-03.jpg" alt="فساتين مرسومة" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <img src="products/product-03.jpg" loading="lazy" decoding="async" alt="فساتين مرسومة" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-black/20 to-transparent"></div>
                     <div class="absolute bottom-4 right-4 left-4 text-white">
                         <span class="text-[10px] uppercase tracking-wider text-brand-300 font-bold">هاند ميد</span>
@@ -398,7 +400,7 @@
                 <!-- Abayas -->
                 <div @click="filterCategory('abayas')" 
                      class="group relative rounded-2xl overflow-hidden aspect-[4/5] cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
-                    <img src="products/product-17.jpg" alt="عبايات فنية" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <img src="products/product-17.jpg" loading="lazy" decoding="async" alt="عبايات فنية" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-black/20 to-transparent"></div>
                     <div class="absolute bottom-4 right-4 left-4 text-white">
                         <span class="text-[10px] uppercase tracking-wider text-brand-300 font-bold">أناقة خاصة</span>
@@ -410,7 +412,7 @@
                 <!-- Scarves -->
                 <div @click="filterCategory('scarves')" 
                      class="group relative rounded-2xl overflow-hidden aspect-[4/5] cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
-                    <img src="products/product-56.jpg" alt="إسكارفات مطرزة" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <img src="products/product-56.jpg" loading="lazy" decoding="async" alt="إسكارفات مطرزة" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-black/20 to-transparent"></div>
                     <div class="absolute bottom-4 right-4 left-4 text-white">
                         <span class="text-[10px] uppercase tracking-wider text-brand-300 font-bold">أحجار وتطريز</span>
@@ -422,7 +424,7 @@
                 <!-- Accessories -->
                 <div @click="filterCategory('accessories')" 
                      class="group relative rounded-2xl overflow-hidden aspect-[4/5] cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
-                    <img src="products/product-11.jpg" alt="إكسسوارات وهاند ميد" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <img src="products/product-11.jpg" loading="lazy" decoding="async" alt="إكسسوارات وهاند ميد" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-black/20 to-transparent"></div>
                     <div class="absolute bottom-4 right-4 left-4 text-white">
                         <span class="text-[10px] uppercase tracking-wider text-brand-300 font-bold">تفاصيل تكمل جمالك</span>
@@ -617,12 +619,12 @@
                 <div class="relative reveal">
                     <div class="grid grid-cols-2 gap-4">
                         <div class="space-y-4">
-                            <img src="products/product-01.jpg" alt="" class="rounded-2xl shadow-lg w-full h-56 object-cover border border-gray-700">
-                            <img src="products/product-03.jpg" alt="" class="rounded-2xl shadow-lg w-full h-72 object-cover border border-gray-700">
+                            <img src="products/product-01.jpg" loading="lazy" decoding="async" alt="" class="rounded-2xl shadow-lg w-full h-56 object-cover border border-gray-700">
+                            <img src="products/product-03.jpg" loading="lazy" decoding="async" alt="" class="rounded-2xl shadow-lg w-full h-72 object-cover border border-gray-700">
                         </div>
                         <div class="space-y-4 pt-6">
-                            <img src="products/product-06.jpg" alt="" class="rounded-2xl shadow-lg w-full h-72 object-cover border border-gray-700">
-                            <img src="products/product-10.jpg" alt="" class="rounded-2xl shadow-lg w-full h-56 object-cover border border-gray-700">
+                            <img src="products/product-06.jpg" loading="lazy" decoding="async" alt="" class="rounded-2xl shadow-lg w-full h-72 object-cover border border-gray-700">
+                            <img src="products/product-10.jpg" loading="lazy" decoding="async" alt="" class="rounded-2xl shadow-lg w-full h-56 object-cover border border-gray-700">
                         </div>
                     </div>
                 </div>
@@ -638,7 +640,7 @@
                 
                 <div class="md:col-span-5 reveal">
                     <div class="relative">
-                        <img src="products/product-31.jpg" alt="براند تسبيحة" class="rounded-3xl shadow-xl w-full h-[450px] object-cover border-4 border-white">
+                        <img src="products/product-31.jpg" loading="lazy" decoding="async" alt="براند تسبيحة" class="rounded-3xl shadow-xl w-full h-[450px] object-cover border-4 border-white">
                         <div class="absolute -bottom-6 -right-6 bg-brand-500 text-white p-5 rounded-2xl shadow-lg text-center">
                             <span class="block text-3xl font-black">١٠٠٪</span>
                             <span class="text-xs font-bold text-brand-100">صنع في مصر</span>
