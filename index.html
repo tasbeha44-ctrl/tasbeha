@@ -12,7 +12,19 @@
     <meta property="og:title" content="تسبيحة | Tasbeha - أزياء هاند ميد وفن ترتديه">
     <meta property="og:description" content="براند مصري للأزياء الهاند ميد. فساتين مرسومة يدوياً، عبايات فنية، إسكارفات مطرزة. كل قطعة لوحة فنية فريدة.">
     <meta property="og:image" content="products/product-57.jpg">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="800">
+    <meta property="og:locale" content="ar_EG">
+    <meta property="og:site_name" content="تسبيحة - Tasbeha">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="تسبيحة | Tasbeha - أزياء هاند ميد وفن ترتديه">
+    <meta name="twitter:description" content="براند مصري للأزياء الهاند ميد. فساتين مرسومة يدوياً، عبايات فنية، إسكارفات مطرزة. كل قطعة لوحة فنية فريدة.">
+    <meta name="twitter:image" content="products/product-57.jpg">
+    <meta name="theme-color" content="#c4693e">
     <link rel="icon" type="image/jpeg" href="logo.jpg">
+    
+    <!-- Preload Hero Image -->
+    <link rel="preload" as="image" href="products/product-57.jpg">
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,6 +75,32 @@
                 }
             }
         }
+    </script>
+    
+    <!-- Structured Data for SEO (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "تسبيحة - Tasbeha",
+      "description": "براند أزياء هاند ميد مصري أصيل. فساتين مرسومة يدوياً، عبايات فنية، إسكارفات مطرزة بالأحجار.",
+      "url": "https://tasbeha-eg.vercel.app",
+      "logo": "https://tasbeha-eg.vercel.app/logo.jpg",
+      "image": "https://tasbeha-eg.vercel.app/products/product-57.jpg",
+      "telephone": "+201131304107",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "EG"
+      },
+      "priceRange": "$",
+      "paymentAccepted": "Cash on Delivery",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+        "opens": "09:00",
+        "closes": "23:00"
+      }
+    }
     </script>
     
     <!-- Alpine.js -->
@@ -135,15 +173,26 @@
         }
     </style>
 </head>
-<body class="bg-cream text-charcoal antialiased" x-data="store()" x-init="init()" x-cloak>
+<body class="bg-cream text-charcoal antialiased overflow-x-hidden" 
+          x-data="store()" 
+          x-init="init()" 
+          @keydown.escape.window="productModal = false; cartOpen = false; menuOpen = false"
+          :class="{ 'overflow-hidden': productModal || cartOpen }"
+          x-cloak>
 
-    <!-- ==================== TOP BANNER ==================== -->
-    <div class="bg-charcoal text-white text-xs py-2 px-4 text-center border-b border-brand-800/40">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <span class="hidden md:inline text-brand-300">✨ كل قطعة هاند ميد مصنوعة بحرفية يدوية وتطريز متقن</span>
-            <span class="mx-auto md:mx-0 font-medium">🎉 عرض الافتتاح لفترة محدودة: <strong class="text-amber-300 underline underline-offset-2">شحن مجاني</strong> لجميع محافظات مصر | الدفع عند الاستلام كاش</span>
-            <a href="https://wa.me/201131304107" target="_blank" class="hidden md:inline text-brand-300 hover:text-white transition-colors">
-                طلب واستفسار عبر الواتساب: ٠١١٣١٣٠٤١٠٧
+    <!-- ==================== TOP PROMO BANNER ==================== -->
+    <div class="bg-gradient-to-r from-brand-700 via-brand-600 to-brand-700 text-white text-xs py-2.5 px-4 text-center border-b border-brand-800/40 shadow-sm relative overflow-hidden">
+        <div class="max-w-7xl mx-auto flex items-center justify-between relative z-10">
+            <span class="hidden md:inline text-brand-100 font-medium">✨ كل قطعة هاند ميد مصنوعة بحرفية يدوية وتطريز متقن</span>
+            <span class="mx-auto md:mx-0 font-bold tracking-wide flex items-center gap-1.5">
+                <span>🚚</span>
+                <span>عرض الافتتاح لفترة محدودة:</span>
+                <span class="bg-amber-400 text-charcoal px-2 py-0.5 rounded-full font-black text-[11px] shadow-sm">شحن مجاني لكافة المحافظات</span>
+                <span class="hidden sm:inline text-brand-100 font-normal">| الدفع عند الاستلام 💵</span>
+            </span>
+            <a href="https://wa.me/201131304107" target="_blank" class="hidden md:inline-flex items-center gap-1 text-white hover:text-amber-200 font-bold transition-colors">
+                <span>استفسار واتساب:</span>
+                <span class="dir-ltr">01131304107</span>
             </a>
         </div>
     </div>
@@ -211,12 +260,27 @@
             <!-- Mobile Menu Dropdown -->
             <div x-show="menuOpen" x-transition:enter="transition ease-out duration-200"
                  x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
-                 class="md:hidden mt-3 pt-3 pb-4 border-t border-brand-100 flex flex-col gap-2">
-                <a href="#home" @click="menuOpen = false" class="px-3 py-2 rounded-lg text-sm font-bold hover:bg-brand-50">الرئيسية</a>
-                <a href="#products" @click="menuOpen = false" class="px-3 py-2 rounded-lg text-sm font-bold hover:bg-brand-50">التشكيلات والمنتجات</a>
-                <a href="#craft" @click="menuOpen = false" class="px-3 py-2 rounded-lg text-sm font-bold hover:bg-brand-50">حرفتنا وفننا</a>
-                <a href="#about" @click="menuOpen = false" class="px-3 py-2 rounded-lg text-sm font-bold hover:bg-brand-50">عن تسبيحة</a>
-                <a href="#contact" @click="menuOpen = false" class="px-3 py-2 rounded-lg text-sm font-bold hover:bg-brand-50">تواصل معنا</a>
+                 class="md:hidden mt-3 pt-3 pb-4 border-t border-brand-200/70 flex flex-col gap-2 bg-white/95 rounded-2xl p-4 shadow-xl border">
+                <a href="#home" @click="menuOpen = false" class="px-4 py-2.5 rounded-xl text-sm font-extrabold text-charcoal hover:text-brand-600 hover:bg-brand-50 transition-colors flex items-center justify-between">
+                    <span>الرئيسية</span>
+                    <span class="text-xs text-brand-500">🏠</span>
+                </a>
+                <a href="#products" @click="menuOpen = false" class="px-4 py-2.5 rounded-xl text-sm font-extrabold text-charcoal hover:text-brand-600 hover:bg-brand-50 transition-colors flex items-center justify-between">
+                    <span>التشكيلات والمنتجات</span>
+                    <span class="text-xs text-brand-500">👗</span>
+                </a>
+                <a href="#craft" @click="menuOpen = false" class="px-4 py-2.5 rounded-xl text-sm font-extrabold text-charcoal hover:text-brand-600 hover:bg-brand-50 transition-colors flex items-center justify-between">
+                    <span>حرفتنا وفننا</span>
+                    <span class="text-xs text-brand-500">🎨</span>
+                </a>
+                <a href="#about" @click="menuOpen = false" class="px-4 py-2.5 rounded-xl text-sm font-extrabold text-charcoal hover:text-brand-600 hover:bg-brand-50 transition-colors flex items-center justify-between">
+                    <span>عن تسبيحة</span>
+                    <span class="text-xs text-brand-500">✨</span>
+                </a>
+                <a href="#contact" @click="menuOpen = false" class="px-4 py-2.5 rounded-xl text-sm font-extrabold text-charcoal hover:text-brand-600 hover:bg-brand-50 transition-colors flex items-center justify-between">
+                    <span>تواصل معنا</span>
+                    <span class="text-xs text-brand-500">💬</span>
+                </a>
             </div>
         </div>
     </nav>
@@ -261,7 +325,7 @@
                             <p class="text-xs text-gray-600 font-medium mt-0.5">شغل يدوي فريد</p>
                         </div>
                         <div>
-                            <p class="text-2xl font-black text-brand-500">٦٥+</p>
+                            <p class="text-2xl font-black text-brand-500">٤٠+</p>
                             <p class="text-xs text-gray-600 font-medium mt-0.5">تصميم حصري</p>
                         </div>
                         <div>
@@ -358,7 +422,7 @@
                 <!-- Accessories -->
                 <div @click="filterCategory('accessories')" 
                      class="group relative rounded-2xl overflow-hidden aspect-[4/5] cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
-                    <img src="products/product-04.jpg" alt="إكسسوارات وهاند ميد" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <img src="products/product-11.jpg" alt="إكسسوارات وهاند ميد" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-black/20 to-transparent"></div>
                     <div class="absolute bottom-4 right-4 left-4 text-white">
                         <span class="text-[10px] uppercase tracking-wider text-brand-300 font-bold">تفاصيل تكمل جمالك</span>
@@ -380,6 +444,7 @@
                     <span class="text-brand-500 font-bold text-xs tracking-wider uppercase">المتجر الفني</span>
                     <h2 class="text-3xl font-extrabold text-charcoal mt-1">تشكيلة تسبيحة المختارة</h2>
                     <p class="text-gray-600 text-sm mt-1">تصفحي القطع، اختاري مقاسك، واطلبيها مباشرة بكل سهولة</p>
+                    <p class="text-brand-600 font-bold text-xs mt-2" x-text="'عرض ' + displayedProducts.length + ' من ' + filteredProducts.length + ' قطعة فنية'"></p>
                 </div>
                 
                 <!-- Search & Filters Container -->
@@ -443,8 +508,9 @@
                         <!-- Image Container with Aspect Ratio -->
                         <div class="relative overflow-hidden aspect-[3/4] bg-warmgray">
                             <img :src="product.image" :alt="product.name" 
-                                 class="product-img w-full h-full object-cover transition-transform duration-700"
-                                 loading="lazy">
+                                 class="product-img w-full h-full object-cover object-center transition-transform duration-700"
+                                 loading="lazy"
+                                 onerror="this.style.objectFit='contain'; this.style.background='#f5f0eb'">
                             
                             <!-- Overlay on hover -->
                             <div class="absolute inset-0 bg-charcoal/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
@@ -464,7 +530,7 @@
                         <div class="p-4 flex-1 flex flex-col justify-between">
                             <div>
                                 <span class="text-[11px] text-brand-600 font-bold block mb-1" x-text="product.category_ar"></span>
-                                <h3 class="font-bold text-sm text-charcoal leading-snug line-clamp-1 group-hover:text-brand-500 transition-colors" x-text="product.name"></h3>
+                                <h3 class="font-bold text-sm text-charcoal leading-snug line-clamp-2 min-h-[2.5rem] group-hover:text-brand-500 transition-colors" x-text="product.name"></h3>
                                 <p class="text-xs text-gray-500 mt-1 line-clamp-2" x-text="product.description"></p>
                             </div>
                             
@@ -511,38 +577,38 @@
     </section>
 
     <!-- ==================== ART & CRAFTSMANSHIP STORY ==================== -->
-    <section id="craft" class="py-20 bg-charcoal text-white relative overflow-hidden">
+    <section id="craft" class="py-20 bg-gradient-to-b from-[#1c1917] via-[#24201d] to-[#1c1917] text-stone-100 relative overflow-hidden border-y border-stone-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 
                 <div class="reveal">
-                    <span class="text-brand-400 font-bold text-xs tracking-widest uppercase">فن الهاند ميد</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-6 leading-tight">
-                        لماذا كل قطعة من <span class="text-brand-300">تسبيحة</span> هي تحفة فنية لا تتكرر؟
+                    <span class="text-amber-400 font-extrabold text-xs tracking-widest uppercase bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20 inline-block mb-3">فن الهاند ميد والمصنعية</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold mt-1 mb-6 leading-tight text-white">
+                        لماذا كل قطعة من <span class="text-amber-300 underline decoration-brand-500 underline-offset-4">تسبيحة</span> هي تحفة فنية لا تتكرر؟
                     </h2>
                     
-                    <div class="space-y-5 text-gray-300 text-sm leading-relaxed">
-                        <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0 text-lg">🎨</div>
+                    <div class="space-y-6 text-stone-200 text-sm leading-relaxed">
+                        <div class="flex items-start gap-4 bg-white/5 p-4 rounded-2xl border border-white/10 backdrop-blur-sm">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400/30 to-brand-500/30 text-amber-300 flex items-center justify-center shrink-0 text-2xl border border-amber-400/30 shadow-inner">🎨</div>
                             <div>
-                                <h3 class="font-bold text-white text-base">رسم يدوي دقيق بالفرشاة</h3>
-                                <p class="text-gray-400 mt-1">كل رسمة يتم تخطيطها وتلوينها يدوياً بواسطة فنانين متخصصين، باستخدام ألوان قماش إيطالية خاصة لا تبهت مع الغسيل المتكرر.</p>
+                                <h3 class="font-extrabold text-white text-base">رسم يدوي دقيق بالفرشاة</h3>
+                                <p class="text-stone-300 mt-1.5 leading-relaxed">كل رسمة يتم تخطيطها وتلوينها يدوياً بواسطة فنانين متخصصين، باستخدام ألوان قماش إيطالية خاصة لا تبهت ومقاومة للغسيل المتكرر.</p>
                             </div>
                         </div>
 
-                        <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0 text-lg">💎</div>
+                        <div class="flex items-start gap-4 bg-white/5 p-4 rounded-2xl border border-white/10 backdrop-blur-sm">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400/30 to-brand-500/30 text-amber-300 flex items-center justify-center shrink-0 text-2xl border border-amber-400/30 shadow-inner">💎</div>
                             <div>
-                                <h3 class="font-bold text-white text-base">تطريز يدوي بأحجار كريمة وكريستال</h3>
-                                <p class="text-gray-400 mt-1">إسكارفاتنا وعباياتنا تُطرز يدوياً بحبات الأحجار والكريستال اللامع لتمنحك حضوراً فاخراً وأنيقاً في كل مناسبة.</p>
+                                <h3 class="font-extrabold text-white text-base">تطريز يدوي بأحجار كريمة وكريستال</h3>
+                                <p class="text-stone-300 mt-1.5 leading-relaxed">إسكارفاتنا وعباياتنا تُطرز يدوياً بحبات الأحجار والكريستال اللامع لتمنحك حضوراً فاخراً ومتميزاً في كل مناسبة.</p>
                             </div>
                         </div>
 
-                        <div class="flex items-start gap-4">
-                            <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0 text-lg">✨</div>
+                        <div class="flex items-start gap-4 bg-white/5 p-4 rounded-2xl border border-white/10 backdrop-blur-sm">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400/30 to-brand-500/30 text-amber-300 flex items-center justify-center shrink-0 text-2xl border border-amber-400/30 shadow-inner">✨</div>
                             <div>
-                                <h3 class="font-bold text-white text-base">إصدارات محدودة وحصرية</h3>
-                                <p class="text-gray-400 mt-1">نحن لا ننتج كميات تجارية مكررة، بل قطعاً مميزة ومعدودة لتكوني دائماً متفردة بين الجميع.</p>
+                                <h3 class="font-extrabold text-white text-base">إصدارات محدودة ومقاسات مخصصة</h3>
+                                <p class="text-stone-300 mt-1.5 leading-relaxed">نحن لا ننتج كميات تجارية مكررة، بل قطعاً مميزة ومعدودة مع إمكانية تفصيلها على مقاسك الخاص بالضبط مجاناً.</p>
                             </div>
                         </div>
                     </div>
@@ -728,9 +794,18 @@
                     <p class="text-gray-400 text-sm leading-relaxed max-w-sm mb-6">
                         براند أزياء هاند ميد مصري يجمع بين فن الرسم اليدوي والتطريز الفاخر. نصنع كل قطعة بشغف لتكون لوحتك الخاصة.
                     </p>
-                    <div class="flex items-center gap-3 text-xs text-brand-200">
+                    <div class="flex items-center gap-3 text-xs text-brand-200 mb-4">
                         <span class="bg-gray-800 px-3 py-1 rounded-full">🇪🇬 صنع بأيدي مصرية</span>
                         <span class="bg-gray-800 px-3 py-1 rounded-full">✨ رسم يدوي ١٠٠٪</span>
+                    </div>
+                    <!-- Social Links -->
+                    <div class="flex items-center gap-3">
+                        <a href="https://wa.me/201131304107" target="_blank" class="w-10 h-10 bg-emerald-600 hover:bg-emerald-500 rounded-full flex items-center justify-center transition-colors text-white shadow" title="تواصل واتساب">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </a>
+                        <a href="https://instagram.com/tasbeha.eg" target="_blank" class="w-10 h-10 bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 hover:opacity-85 rounded-full flex items-center justify-center transition-opacity text-white shadow" title="إنستجرام">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
                     </div>
                 </div>
 
@@ -777,19 +852,20 @@
          x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
          x-transition:leave="transition ease-in duration-200"
          x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
-         class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+         class="fixed inset-0 z-[60] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
          @click.self="productModal = false">
         
         <div x-show="productModal" x-transition:enter="transition ease-out duration-300"
              x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
-             class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
+             class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative border border-brand-100 my-auto">
             
             <button @click="productModal = false" class="absolute top-4 left-4 z-10 w-9 h-9 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-md text-charcoal transition-colors">
                 ✕
             </button>
 
             <template x-if="selectedProduct">
-                <div class="grid md:grid-cols-2">
+                <div class="divide-y divide-brand-100">
+                    <div class="grid md:grid-cols-2">
                     <!-- Modal Image -->
                     <div class="relative bg-warmgray aspect-[3/4] md:aspect-auto h-full min-h-[350px]">
                         <img :src="selectedProduct.image" :alt="selectedProduct.name" class="w-full h-full object-cover">
@@ -873,7 +949,23 @@
                                 إضافة لسلة المشتريات
                             </button>
 
-                            <!-- Direct WhatsApp Order -->
+                            <!-- Share & WhatsApp Direct -->
+                        <div class="grid grid-cols-2 gap-2 mb-3">
+                            <button type="button" 
+                                    @click="navigator.clipboard.writeText(window.location.href); showToast('تم نسخ رابط المتجر بنجاح ✓')"
+                                    class="bg-gray-100 hover:bg-gray-200 text-charcoal py-2.5 rounded-xl font-bold text-xs transition-colors flex items-center justify-center gap-1.5 border border-gray-200/60">
+                                <span>🔗</span>
+                                <span>نسخ الرابط</span>
+                            </button>
+                            <a :href="'https://wa.me/?text=' + encodeURIComponent('شوفي القطعة الفنية دي من براند تسبيحة: ' + (selectedProduct ? selectedProduct.name : '') + ' - ' + (selectedProduct ? selectedProduct.price : '') + ' ج.م\n' + window.location.href)" 
+                               target="_blank"
+                               class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 py-2.5 rounded-xl font-bold text-xs transition-colors flex items-center justify-center gap-1.5 border border-emerald-200/60">
+                                <span>💬</span>
+                                <span>مشاركة واتساب</span>
+                            </a>
+                        </div>
+
+                        <!-- Direct WhatsApp Order -->
                             <a :href="directWhatsAppLink" target="_blank"
                                class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-sm">
                                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -882,7 +974,80 @@
                         </div>
                     </div>
                 </div>
-            </template>
+
+                <!-- ==================== COMPLETE THE LOOK / RECOMMENDATIONS ==================== -->
+                <div x-show="modalRecommendations && modalRecommendations.length > 0" 
+                     class="bg-brand-50/40 p-5 sm:p-7">
+                    
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-brand-500 text-sm">✨</span>
+                                <h3 class="font-extrabold text-base text-charcoal">أكملي إطلالتكِ (نسقي اللوك)</h3>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-0.5">قطع فنية مختارة بعناية لتتناغم مع اختياركِ</p>
+                        </div>
+                        <span class="hidden sm:inline-block text-[11px] font-bold text-brand-600 bg-brand-100/60 px-3 py-1 rounded-full">
+                            تنسيق متكامل 🎨
+                        </span>
+                    </div>
+
+                    <!-- 4-Card Responsive Grid (2-cols mobile / 4-cols sm+) -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                        <template x-for="rec in modalRecommendations" :key="rec.id">
+                            <div @click="openProduct(rec)"
+                                 class="group bg-white rounded-2xl p-2.5 sm:p-3 border border-brand-100 hover:border-brand-300 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between cursor-pointer">
+                                
+                                <!-- Image Container -->
+                                <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-warmgray mb-2.5">
+                                    <img :src="rec.image" :alt="rec.name" loading="lazy"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                         onerror="this.style.objectFit='contain'; this.style.background='#f5f0eb'">
+                                    
+                                    <!-- Overlay hint -->
+                                    <div class="absolute inset-0 bg-charcoal/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                        <span class="bg-white/95 text-charcoal font-bold text-[10px] px-2.5 py-1 rounded-full shadow-sm">
+                                            معاينة 👁️
+                                        </span>
+                                    </div>
+
+                                    <!-- Badge Pill -->
+                                    <div class="absolute top-2 right-2 flex flex-col gap-1">
+                                        <span x-show="rec.badge" class="bg-brand-500 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-sm" x-text="rec.badge"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Product Info -->
+                                <div class="flex-1 flex flex-col justify-between">
+                                    <div>
+                                        <span class="text-[10px] text-brand-600 font-bold block mb-0.5" x-text="rec.category_ar"></span>
+                                        <h4 class="font-bold text-xs text-charcoal line-clamp-2 leading-snug group-hover:text-brand-600 transition-colors" x-text="rec.name"></h4>
+                                    </div>
+
+                                    <!-- Price & One-Click Add -->
+                                    <div class="mt-2.5 pt-2 border-t border-brand-50/80 flex items-center justify-between">
+                                        <div>
+                                            <span class="text-[10px] text-gray-400 block -mb-0.5">السعر</span>
+                                            <span class="font-extrabold text-xs sm:text-sm text-brand-600" x-text="rec.price + ' ج.م'"></span>
+                                        </div>
+
+                                        <button type="button"
+                                                @click.stop="addToCart(rec)"
+                                                class="w-8 h-8 rounded-full bg-brand-50 hover:bg-brand-500 text-brand-600 hover:text-white flex items-center justify-center transition-colors shadow-sm shrink-0 active:scale-95"
+                                                title="إضافة سريعة للسلة">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </template>
         </div>
     </div>
 
@@ -940,6 +1105,61 @@
                             </div>
                         </div>
                     </template>
+                </div>
+
+                <!-- ==================== CART COMPLEMENTARY RECOMMENDATIONS ==================== -->
+                <div x-show="cart.length > 0 && cartRecommendations && cartRecommendations.length > 0"
+                     class="mt-6 pt-5 border-t border-dashed border-brand-200">
+                    
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-brand-500 text-sm">✨</span>
+                            <h4 class="font-extrabold text-xs text-charcoal">نسقي إطلالتكِ كاملة</h4>
+                        </div>
+                        <span class="text-[10px] text-brand-700 bg-brand-100/70 px-2 py-0.5 rounded-full font-bold">
+                            اقتراحات مكملة
+                        </span>
+                    </div>
+                    
+                    <p class="text-[11px] text-gray-500 mb-3 leading-relaxed">
+                        قطع تتناسق بجمال مع محتويات سلتكِ، أضيفيها بنقرة واحدة:
+                    </p>
+
+                    <!-- Compact Recommendation Items -->
+                    <div class="space-y-2.5">
+                        <template x-for="rec in cartRecommendations" :key="rec.id">
+                            <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-brand-50/40 hover:bg-brand-50 border border-brand-100/80 transition-all duration-200">
+                                
+                                <!-- Thumbnail (clickable to inspect product) -->
+                                <div class="relative w-14 h-16 rounded-xl overflow-hidden bg-warmgray shrink-0 cursor-pointer"
+                                     @click="cartOpen = false; openProduct(rec)">
+                                    <img :src="rec.image" :alt="rec.name" loading="lazy"
+                                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                                         onerror="this.style.objectFit='contain'; this.style.background='#f5f0eb'">
+                                </div>
+
+                                <!-- Product Info -->
+                                <div class="flex-1 min-w-0 cursor-pointer"
+                                     @click="cartOpen = false; openProduct(rec)">
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-[10px] text-brand-600 font-bold" x-text="rec.category_ar"></span>
+                                        <span x-show="rec.badge" class="text-[9px] bg-brand-500 text-white px-1.5 py-0.2 rounded font-bold" x-text="rec.badge"></span>
+                                    </div>
+                                    <h5 class="font-bold text-xs text-charcoal truncate mt-0.5" x-text="rec.name"></h5>
+                                    <span class="text-xs font-black text-brand-600 block mt-1" x-text="rec.price + ' ج.م'"></span>
+                                </div>
+
+                                <!-- One-Click Add to Cart Button -->
+                                <button type="button"
+                                        @click.stop="addToCart(rec)"
+                                        class="shrink-0 bg-brand-500 hover:bg-brand-600 active:scale-95 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-sm transition-all flex items-center gap-1">
+                                    <span>+</span>
+                                    <span>أضيفي</span>
+                                </button>
+                            </div>
+                        </template>
+                    </div>
+
                 </div>
             </div>
             
@@ -1123,9 +1343,20 @@
         <span class="text-xs font-medium" x-text="toast.message"></span>
     </div>
 
+    <!-- ==================== SCROLL TO TOP BUTTON ==================== -->
+    <button x-show="scrolled && !productModal && !cartOpen" 
+            x-transition 
+            @click="window.scrollTo({top: 0, behavior: 'smooth'})"
+            class="fixed bottom-24 right-6 z-40 w-11 h-11 bg-white/95 hover:bg-white text-charcoal rounded-full flex items-center justify-center shadow-lg border border-brand-200 transition-all hover:scale-110 backdrop-blur-sm"
+            title="العودة للأعلى">
+        <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/></svg>
+    </button>
+
     <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
     <a href="https://wa.me/201131304107" target="_blank"
-       class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full flex items-center justify-center shadow-2xl transition-all hover:scale-110 whatsapp-pulse"
+       x-show="!productModal && !cartOpen"
+       x-transition
+       class="fixed bottom-6 right-6 z-40 w-14 h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full flex items-center justify-center shadow-2xl transition-all hover:scale-110 whatsapp-pulse"
        title="مراسلتنا عبر واتساب">
         <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
     </a>
@@ -1133,6 +1364,16 @@
     <!-- ==================== JAVASCRIPT STATE ENGINE ==================== -->
     <script>
     function store() {
+        // ==================== RECOMMENDATION ENGINE CONSTANTS ====================
+        const POPULAR_BADGES = ['الأكثر مبيعاً', 'أيقونة تسبيحة', 'الأكثر طلباً', 'أكثر طلباً', 'قطعة فنية', 'تصميم حصري', 'جديد'];
+        const THEME_KEYWORDS = ['كروشيه', 'تطريز', 'مطرز', 'نوبة', 'نوبي', 'تراث', 'تراثي', 'خرز', 'كتان', 'بوهيمي', 'فلكلور', 'فلكلوري', 'صوف', 'شال', 'مرسوم', 'سواريه', 'كانفاس', 'حرير', 'جراني'];
+        const CATEGORY_AFFINITY = {
+            dresses: { scarves: 6, accessories: 5, abayas: 2, dresses: 1 },
+            abayas: { scarves: 6, accessories: 5, dresses: 2, abayas: 1 },
+            scarves: { dresses: 6, abayas: 6, accessories: 4, scarves: 1 },
+            accessories: { dresses: 6, abayas: 6, scarves: 4, accessories: 1 },
+        };
+
         return {
             scrolled: false,
             menuOpen: false,
@@ -1710,19 +1951,114 @@
 ],
             
             get filteredProducts() {
-                let list = this.products;
+                let list = (this.products || []).filter(p => !p.hidden);
                 if (this.activeCategory !== 'all') {
                     list = list.filter(p => p.category === this.activeCategory);
                 }
                 if (this.searchQuery && this.searchQuery.trim() !== '') {
                     const q = this.searchQuery.trim().toLowerCase();
                     list = list.filter(p => 
-                        p.name.toLowerCase().includes(q) || 
-                        p.description.toLowerCase().includes(q) || 
-                        p.category_ar.includes(q)
+                        (p.name && p.name.toLowerCase().includes(q)) || 
+                        (p.description && p.description.toLowerCase().includes(q)) || 
+                        (p.category_ar && p.category_ar.includes(q))
                     );
                 }
                 return list;
+            },
+
+            // ==================== RECOMMENDATION ENGINE GETTERS ====================
+            get modalRecommendations() {
+                if (!this.selectedProduct || !this.selectedProduct.id || !Array.isArray(this.products) || this.products.length === 0) {
+                    return [];
+                }
+                const target = this.selectedProduct;
+                const targetText = ((target.name || '') + ' ' + (target.description || '')).toLowerCase();
+                const activeKeywords = THEME_KEYWORDS.filter(kw => targetText.includes(kw));
+                const targetCat = target.category || '';
+                const affinities = CATEGORY_AFFINITY[targetCat] || {};
+
+                const candidates = this.products.filter(p => p && p.id !== target.id && !p.hidden);
+
+                const scored = candidates.map(p => {
+                    let score = (affinities[p.category] || 1);
+                    const pText = ((p.name || '') + ' ' + (p.description || '')).toLowerCase();
+                    for (const kw of activeKeywords) {
+                        if (pText.includes(kw)) score += 3;
+                    }
+                    if (p.badge && (POPULAR_BADGES.some(b => p.badge.includes(b)) || p.badge.includes('الأكثر') || p.badge.includes('تسبيحة'))) {
+                        score += 1;
+                    }
+                    return { product: p, score };
+                });
+
+                scored.sort((a, b) => b.score - a.score || b.product.id - a.product.id);
+
+                const result = [];
+                const catCounts = {};
+                for (const item of scored) {
+                    if (result.length >= 4) break;
+                    const cat = item.product.category || 'other';
+                    const count = catCounts[cat] || 0;
+                    if (count < 2) {
+                        result.push(item.product);
+                        catCounts[cat] = count + 1;
+                    }
+                }
+                return result;
+            },
+
+            get cartRecommendations() {
+                if (!Array.isArray(this.products) || this.products.length === 0) {
+                    return [];
+                }
+                const activeCart = Array.isArray(this.cart) ? this.cart.filter(Boolean) : [];
+                const cartIds = new Set(activeCart.map(i => i.id));
+                
+                const resolveCat = (item) => item.category || (this.products.find(p => p && p.id === item.id) || {}).category || '';
+
+                const hasApparel = activeCart.some(i => ['dresses', 'abayas'].includes(resolveCat(i)));
+                const hasAccents = activeCart.some(i => ['scarves', 'accessories'].includes(resolveCat(i)));
+                
+                let catWeights = {};
+                if (hasApparel && !hasAccents) {
+                    catWeights = { scarves: 7, accessories: 6, dresses: 1, abayas: 1 };
+                } else if (hasAccents && !hasApparel) {
+                    catWeights = { dresses: 7, abayas: 7, scarves: 2, accessories: 1 };
+                } else {
+                    catWeights = { scarves: 6, accessories: 5, dresses: 2, abayas: 2 };
+                }
+                
+                const cartText = activeCart.map(i => (i.name || '') + ' ' + (i.description || '')).join(' ').toLowerCase();
+                const activeKeywords = THEME_KEYWORDS.filter(kw => cartText.includes(kw));
+
+                const candidates = this.products.filter(p => p && !cartIds.has(p.id) && !p.hidden);
+
+                const scored = candidates.map(p => {
+                    let score = (catWeights[p.category] || 1);
+                    const pText = ((p.name || '') + ' ' + (p.description || '')).toLowerCase();
+                    for (const kw of activeKeywords) {
+                        if (pText.includes(kw)) score += 3;
+                    }
+                    if (p.badge && (POPULAR_BADGES.some(b => p.badge.includes(b)) || p.badge.includes('الأكثر') || p.badge.includes('تسبيحة'))) {
+                        score += 1;
+                    }
+                    return { product: p, score };
+                });
+
+                scored.sort((a, b) => b.score - a.score || b.product.id - a.product.id);
+                
+                const result = [];
+                const catCounts = {};
+                for (const item of scored) {
+                    if (result.length >= 3) break;
+                    const cat = item.product.category || 'other';
+                    const count = catCounts[cat] || 0;
+                    if (count < 2) {
+                        result.push(item.product);
+                        catCounts[cat] = count + 1;
+                    }
+                }
+                return result;
             },
             
             get displayedProducts() {
@@ -1857,15 +2193,35 @@
             },
             
             init() {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('visible');
-                        }
-                    });
-                }, { threshold: 0.1 });
-                
-                document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+                // Scroll reveal animation observer (guarded for non-DOM environments)
+                if (typeof window !== 'undefined' && typeof document !== 'undefined' && 'IntersectionObserver' in window) {
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('visible');
+                            }
+                        });
+                    }, { threshold: 0.1 });
+                    
+                    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+                }
+
+                // Asynchronously synchronize catalog from /products.json if in browser
+                if (typeof window !== 'undefined' && typeof fetch === 'function') {
+                    fetch('/products.json')
+                        .then(res => {
+                            if (!res.ok) throw new Error('HTTP ' + res.status);
+                            return res.json();
+                        })
+                        .then(data => {
+                            if (Array.isArray(data) && data.length > 0) {
+                                this.products = data;
+                            }
+                        })
+                        .catch(err => {
+                            // Fallback silently to embedded array
+                        });
+                }
             }
         }
     }

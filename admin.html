@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>لوحة التحكم الآمنة | براند تسبيحة (Tasbeha Admin)</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fdf8f6',
+                            100: '#f9ece4',
+                            200: '#f3d5c4',
+                            300: '#e8b598',
+                            400: '#d4845a',
+                            500: '#c4693e',
+                            600: '#b55a34',
+                            700: '#97482d',
+                            800: '#7a3c2a',
+                            900: '#643425',
+                        },
+                        charcoal: '#22201e',
+                        cream: '#faf7f2',
+                        warmgray: '#f5f0eb'
+                    },
+                    fontFamily: {
+                        arabic: ['Almarai', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        body { font-family: 'Almarai', sans-serif; }
+        [x-cloak] { display: none !important; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #faf7f2; }
+        ::-webkit-scrollbar-thumb { background: #d4845a; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-cream text-charcoal min-h-screen antialiased flex flex-col" x-data="adminApp()" x-init="init()" x-cloak>
+
+    <!-- ==================== TOAST NOTIFICATIONS ==================== -->
+    <div x-show="toast.show" x-transition 
+         class="fixed bottom-6 left-6 z-[100] px-5 py-3 rounded-2xl shadow-2xl text-white text-sm font-bold flex items-center gap-3 backdrop-blur-md"
+         :class="toast.type === 'error' ? 'bg-red-600/95' : 'bg-charcoal/95 border border-brand-500/40'">
+        <span x-text="toast.type === 'error' ? '⚠️' : '✓'" class="text-lg"></span>
+        <span x-text="toast.message"></span>
+    </div>
+
+    <!-- ==================== 1. LOGIN SCREEN (Unauthenticated) ==================== -->
+    <div x-show="!authenticated" class="flex-1 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-8 sm:p-10 max-w-md w-full shadow-2xl border border-brand-100 relative overflow-hidden">
+            <div class="absolute top-0 right-0 left-0 h-2 bg-gradient-to-r from-brand-400 via-brand-500 to-amber-500"></div>
+            
+            <div class="text-center mb-8">
+                <img src="logo.jpg" alt="تسبيحة" class="w-20 h-20 rounded-full mx-auto shadow-md border-2 border-brand-200 mb-4 object-cover">
+                <h1 class="text-2xl font-black text-charcoal">لوحة تحكم تسبيحة</h1>
+                <p class="text-xs text-gray-500 mt-1">منطقة آمنة ومحمية لإدارة المنتجات والأسعار</p>
+                <div class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 text-[11px] font-bold px-3 py-1 rounded-full mt-3 border border-emerald-200">
+                    <span>🛡️</span>
+                    <span>تشفير Salted SHA-256 وحماية Brute-force</span>
+                </div>
+            </div>
+
+            <!-- Lockout Alert -->
+            <div x-show="lockout.active" class="bg-red-50 border border-red-200 text-red-700 p-4 rounded-2xl text-xs mb-6 text-center space-y-1">
+                <p class="font-bold">⚠️ تم تجميد تسجيل الدخول مؤقتاً لحماية المتجر</p>
+                <p>تجاوزت الحد المسموح من المحاولات الخاطئة.</p>
+                <p class="text-brand-600 font-extrabold text-sm pt-1">
+                    يرجى الانتظار: <span x-text="lockout.remainingSeconds"></span> ثانية
+                </p>
+            </div>
+
+            <form @submit.prevent="login()" class="space-y-5">
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1.5">كلمة مرور الإدارة</label>
+                    <div class="relative">
+                        <input :type="showPassword ? 'text' : 'password'" 
+                               x-model="password" 
+                               :disabled="lockout.active || loading"
+                               placeholder="أدخل كلمة المرور..." 
+                               class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none text-sm font-medium transition-all"
+                               required autofocus>
+                        <button type="button" @click="showPassword = !showPassword" 
+                                class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-charcoal text-xs font-bold p-1">
+                            <span x-text="showPassword ? 'إخفاء' : 'عرض'"></span>
+                        </button>
+                    </div>
+                    <p class="text-[10px] text-gray-400 mt-1.5 flex items-center justify-between">
+                        <span>تُحدَّد كلمة المرور من إعدادات الإدارة الآمنة</span>
+                        <span x-show="remainingAttempts < 5" class="text-amber-600 font-bold" x-text="'المحاولات المتبقية: ' + remainingAttempts"></span>
+                    </p>
+                </div>
+
+                <button type="submit" 
+                        :disabled="lockout.active || loading"
+                        class="w-full bg-brand-500 hover:bg-brand-600 disabled:bg-gray-300 text-white py-3.5 rounded-xl font-bold text-sm shadow-lg shadow-brand-500/25 transition-all flex items-center justify-center gap-2">
+                    <span x-show="loading" class="animate-spin text-base">⏳</span>
+                    <span x-text="loading ? 'جاري التحقق...' : 'دخول لوحة التحكم 🔐'"></span>
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <a href="index.html" class="text-xs text-gray-500 hover:text-brand-600 transition-colors font-medium">
+                    ← العودة لمتجر تسبيحة الرئيسي
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. AUTHENTICATED ADMIN DASHBOARD ==================== -->
+    <div x-show="authenticated" class="flex-1 flex flex-col">
+        
+        <!-- Top Navigation Bar -->
+        <header class="bg-white border-b border-brand-100 sticky top-0 z-40 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <img src="logo.jpg" alt="تسبيحة" class="w-10 h-10 rounded-full border border-brand-200 object-cover shadow-sm">
+                    <div>
+                        <div class="flex items-baseline gap-2">
+                            <h2 class="font-extrabold text-base text-charcoal">لوحة تحكم تسبيحة</h2>
+                            <span class="bg-brand-100 text-brand-800 text-[10px] font-bold px-2 py-0.5 rounded-full">إدارة المتجر</span>
+                        </div>
+                        <p class="text-[10px] text-gray-400">نظام إدارة الكتالوج والأسعار الآمن</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <!-- Session indicator -->
+                    <div class="hidden sm:flex items-center gap-1.5 text-xs text-gray-500 bg-warmgray px-3 py-1.5 rounded-xl border border-brand-100">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>الجلسة آمنة:</span>
+                        <span class="font-bold text-charcoal" x-text="sessionTimeLeft"></span>
+                    </div>
+
+                    <!-- Store link -->
+                    <a href="index.html" target="_blank" class="text-xs font-bold text-brand-600 hover:text-brand-700 bg-brand-50 hover:bg-brand-100 px-3 py-2 rounded-xl border border-brand-200 transition-colors flex items-center gap-1">
+                        <span>معاينة المتجر</span>
+                        <span>👁️</span>
+                    </a>
+
+                    <!-- Logout button -->
+                    <button @click="logout()" class="text-xs font-bold text-red-600 hover:text-red-700 hover:bg-red-50 px-3 py-2 rounded-xl transition-colors flex items-center gap-1">
+                        <span>خروج</span>
+                        <span>🚪</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+            
+            <!-- Metrics Cards Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-brand-100 shadow-sm">
+                    <span class="text-2xl block mb-2">👗</span>
+                    <p class="text-xs font-bold text-gray-500">إجمالي المنتجات</p>
+                    <p class="text-2xl font-black text-charcoal mt-1" x-text="products.length"></p>
+                    <p class="text-[10px] text-emerald-600 mt-1 font-bold" x-text="activeCount + ' معروضة بالمتجر'"></p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-brand-100 shadow-sm">
+                    <span class="text-2xl block mb-2">💰</span>
+                    <p class="text-xs font-bold text-gray-500">متوسط الأسعار</p>
+                    <p class="text-2xl font-black text-brand-600 mt-1" x-text="avgPrice + ' ج.م'"></p>
+                    <p class="text-[10px] text-gray-400 mt-1">لكافة التشكيلات</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-brand-100 shadow-sm">
+                    <span class="text-2xl block mb-2">🎨</span>
+                    <p class="text-xs font-bold text-gray-500">تصنيفات القطع</p>
+                    <p class="text-xs text-gray-600 mt-2 space-y-0.5">
+                        <span class="block">فساتين: <strong x-text="countByCategory('dresses')"></strong> | عبايات: <strong x-text="countByCategory('abayas')"></strong></span>
+                        <span class="block">إسكارفات: <strong x-text="countByCategory('scarves')"></strong> | إكسسوارات: <strong x-text="countByCategory('accessories')"></strong></span>
+                    </p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-brand-100 shadow-sm">
+                    <span class="text-2xl block mb-2">⚡</span>
+                    <p class="text-xs font-bold text-gray-500">حالة التعديلات</p>
+                    <p class="text-sm font-bold mt-1" :class="hasUnsavedChanges ? 'text-amber-600' : 'text-emerald-600'">
+                        <span x-text="hasUnsavedChanges ? 'توجد تعديلات غير محفوظة' : 'الكتالوج متزامن تماماً ✓'"></span>
+                    </p>
+                    <button @click="saveProducts()" :disabled="!hasUnsavedChanges && !saving"
+                            class="mt-2 w-full bg-brand-500 hover:bg-brand-600 disabled:bg-gray-200 text-white disabled:text-gray-400 py-1.5 px-3 rounded-lg text-xs font-bold transition-all shadow-sm">
+                        <span x-text="saving ? 'جاري الحفظ...' : 'حفظ التعديلات الآن 💾'"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Controls Toolbar -->
+            <div class="bg-white p-5 rounded-2xl border border-brand-100 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+                
+                <!-- Search and Category Filters -->
+                <div class="flex flex-wrap items-center gap-3 flex-1">
+                    <div class="relative min-w-[220px] flex-1 sm:flex-initial">
+                        <input type="text" x-model="searchQuery" placeholder="بحث باسم المنتج أو الكود..." 
+                               class="w-full pl-3 pr-9 py-2.5 rounded-xl border border-gray-200 text-xs focus:border-brand-500 outline-none">
+                        <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm">🔍</span>
+                    </div>
+
+                    <div class="flex items-center gap-1 overflow-x-auto pb-1 sm:pb-0">
+                        <button @click="categoryFilter = 'all'" 
+                                class="px-3 py-2 rounded-xl text-xs font-bold transition-all"
+                                :class="categoryFilter === 'all' ? 'bg-brand-500 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'">
+                            الكل (<span x-text="products.length"></span>)
+                        </button>
+                        <button @click="categoryFilter = 'dresses'" 
+                                class="px-3 py-2 rounded-xl text-xs font-bold transition-all"
+                                :class="categoryFilter === 'dresses' ? 'bg-brand-500 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'">
+                            فساتين
+                        </button>
+                        <button @click="categoryFilter = 'abayas'" 
+                                class="px-3 py-2 rounded-xl text-xs font-bold transition-all"
+                                :class="categoryFilter === 'abayas' ? 'bg-brand-500 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'">
+                            عبايات
+                        </button>
+                        <button @click="categoryFilter = 'scarves'" 
+                                class="px-3 py-2 rounded-xl text-xs font-bold transition-all"
+                                :class="categoryFilter === 'scarves' ? 'bg-brand-500 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'">
+                            إسكارفات
+                        </button>
+                        <button @click="categoryFilter = 'accessories'" 
+                                class="px-3 py-2 rounded-xl text-xs font-bold transition-all"
+                                :class="categoryFilter === 'accessories' ? 'bg-brand-500 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'">
+                            إكسسوارات
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Primary Action Buttons -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button @click="openAddModal()" 
+                            class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow transition-all flex items-center gap-1.5">
+                        <span>+</span>
+                        <span>إضافة منتج جديد</span>
+                    </button>
+
+                    <button @click="openSyncModal()" 
+                            class="bg-charcoal hover:bg-black text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow transition-all flex items-center gap-1.5">
+                        <span>🚀</span>
+                        <span>مزامنة مع Vercel</span>
+                    </button>
+
+                    <button @click="downloadBackup()" 
+                            class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-2.5 rounded-xl font-bold text-xs transition-all flex items-center gap-1"
+                            title="تحميل نسخة احتياطية من المنتجات">
+                        <span>📥</span>
+                        <span>تصدير JSON</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Products Management Table -->
+            <div class="bg-white rounded-2xl border border-brand-100 shadow-sm overflow-hidden">
+                <div class="p-4 border-b border-brand-100 bg-brand-50/50 flex items-center justify-between">
+                    <h3 class="font-extrabold text-sm text-charcoal">
+                        قائمة القطع الفنية (<span x-text="filteredProducts.length"></span> قطعة)
+                    </h3>
+                    <p class="text-[11px] text-gray-500">
+                        💡 يمكنك تعديل السعر فورياً بالضغط على خانة السعر وكتابة القيمة الجديدة
+                    </p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right text-xs">
+                        <thead class="bg-gray-50 text-gray-600 uppercase font-bold border-b border-gray-100">
+                            <tr>
+                                <th class="p-3.5">القطعة</th>
+                                <th class="p-3.5">التصنيف</th>
+                                <th class="p-3.5">السعر (ج.م)</th>
+                                <th class="p-3.5">المقاسات</th>
+                                <th class="p-3.5 text-center">الحالة</th>
+                                <th class="p-3.5 text-center">إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <template x-for="product in filteredProducts" :key="product.id">
+                                <tr class="hover:bg-brand-50/30 transition-colors" :class="product.hidden ? 'opacity-60 bg-gray-50/60' : ''">
+                                    <!-- Image & Name -->
+                                    <td class="p-3.5">
+                                        <div class="flex items-center gap-3">
+                                            <img :src="product.image" :alt="product.name" class="w-12 h-12 rounded-xl object-cover border border-gray-200 bg-warmgray shrink-0">
+                                            <div class="min-w-0">
+                                                <p class="font-bold text-charcoal truncate max-w-[240px]" x-text="product.name"></p>
+                                                <p class="text-[10px] text-gray-400 mt-0.5" x-text="'كود: #' + product.id"></p>
+                                            </div>
+                                        </div>
+                                    </td>
+
+                                    <!-- Category -->
+                                    <td class="p-3.5">
+                                        <span class="bg-brand-100 text-brand-800 text-[11px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap" x-text="product.category_ar"></span>
+                                    </td>
+
+                                    <!-- Price (Inline Editable) -->
+                                    <td class="p-3.5">
+                                        <div class="flex items-center gap-1.5">
+                                            <input type="number" 
+                                                   :value="product.price" 
+                                                   @change="updateInlinePrice(product, $event.target.value)"
+                                                   class="w-20 px-2 py-1.5 rounded-lg border border-gray-200 focus:border-brand-500 font-black text-brand-700 text-xs outline-none bg-white">
+                                            <span class="text-gray-500 font-bold">ج.م</span>
+                                        </div>
+                                    </td>
+
+                                    <!-- Sizes -->
+                                    <td class="p-3.5">
+                                        <div class="flex items-center gap-1 flex-wrap max-w-[140px]">
+                                            <template x-for="s in (product.sizes || [])" :key="s">
+                                                <span class="bg-gray-100 text-gray-700 text-[10px] font-bold px-1.5 py-0.5 rounded" x-text="s"></span>
+                                            </template>
+                                        </div>
+                                    </td>
+
+                                    <!-- Visibility Toggle -->
+                                    <td class="p-3.5 text-center">
+                                        <button @click="toggleVisibility(product)" 
+                                                class="px-2.5 py-1 rounded-full text-[11px] font-bold transition-all border"
+                                                :class="product.hidden ? 'bg-gray-100 text-gray-600 border-gray-300' : 'bg-emerald-50 text-emerald-700 border-emerald-300'">
+                                            <span x-text="product.hidden ? 'مخفي 👁️‍🗨️' : 'معروض ✓'"></span>
+                                        </button>
+                                    </td>
+
+                                    <!-- Actions -->
+                                    <td class="p-3.5 text-center">
+                                        <div class="flex items-center justify-center gap-2">
+                                            <button @click="openEditModal(product)" 
+                                                    class="p-2 hover:bg-brand-100 text-brand-600 rounded-lg transition-colors"
+                                                    title="تعديل التفاصيل">
+                                                ✏️
+                                            </button>
+                                            <button @click="confirmDelete(product)" 
+                                                    class="p-2 hover:bg-red-100 text-red-600 rounded-lg transition-colors"
+                                                    title="حذف القطعة">
+                                                🗑️
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- 1. Add / Edit Product Modal -->
+    <div x-show="editModal.open" x-transition class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl border border-brand-100 my-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-gray-100 mb-5">
+                <h3 class="font-extrabold text-base text-charcoal" x-text="editModal.isNew ? 'إضافة قطعة فنية جديدة 🎨' : 'تعديل تفاصيل القطعة ✏️'"></h3>
+                <button @click="editModal.open = false" class="text-gray-400 hover:text-charcoal text-lg">✕</button>
+            </div>
+
+            <form @submit.prevent="saveProductModal()" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">اسم القطعة</label>
+                    <input type="text" x-model="editModal.product.name" required class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:border-brand-500 outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">السعر (ج.م)</label>
+                        <input type="number" min="1" x-model="editModal.product.price" required class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:border-brand-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-gray-700 mb-1">التصنيف</label>
+                        <select x-model="editModal.product.category" @change="onCategoryChange()" class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:border-brand-500 outline-none bg-white">
+                            <option value="dresses">فساتين مرسومة</option>
+                            <option value="abayas">عبايات فنية</option>
+                            <option value="scarves">إسكارفات مطرزة</option>
+                            <option value="accessories">إكسسوارات وحقائب</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">رابط أو مسار الصورة</label>
+                    <input type="text" x-model="editModal.product.image" required placeholder="products/product-57.jpg" class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:border-brand-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">المقاسات المتاحة (مفصولة بفاصلة)</label>
+                    <input type="text" x-model="editModal.sizesInput" placeholder="S, M, L, XL" class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:border-brand-500 outline-none">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">وصف القطعة وخاماتها</label>
+                    <textarea x-model="editModal.product.description" rows="3" class="w-full px-3 py-2 rounded-xl border border-gray-200 focus:border-brand-500 outline-none"></textarea>
+                </div>
+
+                <div class="flex items-center gap-2 pt-2">
+                    <input type="checkbox" id="modalHidden" x-model="editModal.product.hidden" class="rounded text-brand-600 focus:ring-brand-500">
+                    <label for="modalHidden" class="font-bold text-gray-700">إخفاء القطعة مؤقتاً من المتجر</label>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-4 border-t border-gray-100">
+                    <button type="button" @click="editModal.open = false" class="px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 font-bold hover:bg-gray-50">إلغاء</button>
+                    <button type="submit" class="bg-brand-500 hover:bg-brand-600 text-white px-5 py-2.5 rounded-xl font-bold shadow-md">حفظ القطعة ✓</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. GitHub / Vercel Sync Modal -->
+    <div x-show="syncModal.open" x-transition class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-brand-100">
+            <h3 class="font-extrabold text-base text-charcoal mb-2">🚀 مزامنة ونشر التعديلات على Vercel</h3>
+            <p class="text-xs text-gray-500 mb-4 leading-relaxed">
+                يقوم هذا الخيار برفع الكتالوج المحدث مباشرة إلى مستودع GitHub (<code class="bg-gray-100 px-1 py-0.5 rounded text-brand-600">tasbeha44-ctrl/tasbeha</code>) ليقوم Vercel بإعادة البناء والتحديث التلقائي للموقع الحي خلال ثوانٍ.
+            </p>
+
+            <div class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-gray-700 mb-1">GitHub Personal Access Token</label>
+                    <input type="password" x-model="syncModal.token" placeholder="ghp_..." class="w-full px-3 py-2.5 rounded-xl border border-gray-200 focus:border-brand-500 outline-none">
+                    <p class="text-[10px] text-gray-400 mt-1">يُرسل المفتاح إلى خادم الموقع وGitHub لتنفيذ المزامنة. لا تشاركه مع أحد.</p>>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button @click="syncModal.open = false" class="px-4 py-2 rounded-xl border border-gray-200 text-gray-600 font-bold hover:bg-gray-50">إلغاء</button>
+                    <button @click="executeSync()" :disabled="syncModal.loading" class="bg-black hover:bg-gray-900 text-white px-5 py-2 rounded-xl font-bold flex items-center gap-1.5">
+                        <span x-show="syncModal.loading" class="animate-spin">⏳</span>
+                        <span>بدء النشر الآن</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Delete Confirmation Modal -->
+    <div x-show="deleteModal.open" x-transition class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-red-100 text-center">
+            <div class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto text-xl mb-3">🗑️</div>
+            <h3 class="font-extrabold text-sm text-charcoal">تأكيد حذف القطعة</h3>
+            <p class="text-xs text-gray-500 mt-1 mb-4" x-text="'هل أنت متأكد من حذف \'' + (deleteModal.product ? deleteModal.product.name : '') + '\' نهائياً؟'"></p>
+
+            <div class="flex items-center justify-center gap-2 text-xs">
+                <button @click="deleteModal.open = false" class="px-4 py-2 rounded-xl border border-gray-200 font-bold">تراجع</button>
+                <button @click="executeDelete()" class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-xl font-bold">نعم، احذف القطعة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ALPINE.JS ADMIN LOGIC ==================== -->
+    <script>
+        function adminApp() {
+            return {
+                authenticated: false,
+                password: '',
+                showPassword: false,
+                loading: false,
+                saving: false,
+                remainingAttempts: 5,
+                lockout: { active: false, remainingSeconds: 0, timer: null },
+                sessionTimeLeft: '30:00',
+                sessionTimer: null,
+                sessionSeconds: 1800,
+                toast: { show: false, message: '', type: 'success' },
+                searchQuery: '',
+                categoryFilter: 'all',
+                products: [],
+                hasUnsavedChanges: false,
+                
+                editModal: { open: false, isNew: false, product: {}, sizesInput: '' },
+                syncModal: { open: false, token: localStorage.getItem('tasbeha_gh_token') || '', loading: false },
+                deleteModal: { open: false, product: null },
+
+                async init() {
+                    // Check local session
+                    const token = sessionStorage.getItem('tasbeha_admin_token');
+                    if (token) {
+                        try {
+                            const res = await fetch('/api/admin/check-session', {
+                                headers: { 'Authorization': 'Bearer ' + token }
+                            });
+                            if (res.ok) {
+                                const data = await res.json();
+                                if (data.authenticated) {
+                                    this.authenticated = true;
+                                    this.startSessionTimer(data.remainingSeconds || 1800);
+                                    this.loadProducts();
+                                }
+                            }
+                        } catch (e) {}
+                    }
+
+                    // Check client-side lockout
+                    const lockUntil = localStorage.getItem('tasbeha_lockout_until');
+                    if (lockUntil) {
+                        const remaining = Math.ceil((parseInt(lockUntil, 10) - Date.now()) / 1000);
+                        if (remaining > 0) {
+                            this.triggerLockout(remaining);
+                        }
+                    }
+                },
+
+                showToast(msg, type = 'success') {
+                    this.toast.message = msg;
+                    this.toast.type = type;
+                    this.toast.show = true;
+                    setTimeout(() => { this.toast.show = false; }, 3500);
+                },
+
+                async login() {
+                    if (this.lockout.active) return;
+                    this.loading = true;
+
+                    try {
+                        const res = await fetch('/api/admin/login', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ password: this.password })
+                        });
+
+                        const data = await res.json();
+                        if (res.ok && data.success) {
+                            this.authenticated = true;
+                            this.password = '';
+                            sessionStorage.setItem('tasbeha_admin_token', data.token);
+                            this.startSessionTimer(data.expiresIn || 1800);
+                            this.showToast('تم تسجيل الدخول بنجاح! أهلاً بك.');
+                            await this.loadProducts();
+                        } else if (res.status === 429) {
+                            this.triggerLockout(data.retryAfterSeconds || 900);
+                            this.showToast(data.error || 'تم تجميد تسجيل الدخول', 'error');
+                        } else {
+                            this.remainingAttempts = data.remainingAttempts !== undefined ? data.remainingAttempts : 5;
+                            this.showToast(data.error || 'كلمة المرور غير صحيحة', 'error');
+                        }
+                    } catch (err) {
+                        this.showToast('خطأ في الاتصال بالسيرفر', 'error');
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+
+                triggerLockout(seconds) {
+                    this.lockout.active = true;
+                    this.lockout.remainingSeconds = seconds;
+                    localStorage.setItem('tasbeha_lockout_until', Date.now() + (seconds * 1000));
+                    
+                    if (this.lockout.timer) clearInterval(this.lockout.timer);
+                    this.lockout.timer = setInterval(() => {
+                        this.lockout.remainingSeconds--;
+                        if (this.lockout.remainingSeconds <= 0) {
+                            clearInterval(this.lockout.timer);
+                            this.lockout.active = false;
+                            localStorage.removeItem('tasbeha_lockout_until');
+                            this.remainingAttempts = 5;
+                        }
+                    }, 1000);
+                },
+
+                startSessionTimer(seconds) {
+                    this.sessionSeconds = seconds;
+                    if (this.sessionTimer) clearInterval(this.sessionTimer);
+                    this.sessionTimer = setInterval(() => {
+                        this.sessionSeconds--;
+                        const m = Math.floor(this.sessionSeconds / 60);
+                        const s = this.sessionSeconds % 60;
+                        this.sessionTimeLeft = `${m}:${s < 10 ? '0' : ''}${s}`;
+                        if (this.sessionSeconds <= 0) {
+                            clearInterval(this.sessionTimer);
+                            this.logout();
+                            alert('انتهت مهلة الجلسة لعدم النشاط. يرجى تسجيل الدخول مجدداً.');
+                        }
+                    }, 1000);
+                },
+
+                async logout() {
+                    const token = sessionStorage.getItem('tasbeha_admin_token');
+                    try {
+                        await fetch('/api/admin/logout', {
+                            method: 'POST',
+                            headers: { 'Authorization': 'Bearer ' + token }
+                        });
+                    } catch (e) {}
+                    sessionStorage.removeItem('tasbeha_admin_token');
+                    this.authenticated = false;
+                    if (this.sessionTimer) clearInterval(this.sessionTimer);
+                    this.showToast('تم تسجيل الخروج بأمان.');
+                },
+
+                async loadProducts() {
+                    try {
+                        const token = sessionStorage.getItem('tasbeha_admin_token');
+                        const res = await fetch('/api/products', {
+                            headers: { 'Authorization': 'Bearer ' + token }
+                        });
+                        if (res.ok) {
+                            this.products = await res.json();
+                        } else {
+                            // Fallback to products.json file
+                            const fRes = await fetch('products.json');
+                            if (fRes.ok) this.products = await fRes.json();
+                        }
+                    } catch (e) {
+                        const fRes = await fetch('products.json');
+                        if (fRes.ok) this.products = await fRes.json();
+                    }
+                },
+
+                get filteredProducts() {
+                    return this.products.filter(p => {
+                        const matchesCategory = this.categoryFilter === 'all' || p.category === this.categoryFilter;
+                        const matchesSearch = !this.searchQuery || 
+                            p.name.includes(this.searchQuery) || 
+                            String(p.id).includes(this.searchQuery) ||
+                            (p.category_ar && p.category_ar.includes(this.searchQuery));
+                        return matchesCategory && matchesSearch;
+                    });
+                },
+
+                get activeCount() {
+                    return this.products.filter(p => !p.hidden).length;
+                },
+
+                get avgPrice() {
+                    if (this.products.length === 0) return 0;
+                    const sum = this.products.reduce((acc, p) => acc + (Number(p.price) || 0), 0);
+                    return Math.round(sum / this.products.length);
+                },
+
+                countByCategory(cat) {
+                    return this.products.filter(p => p.category === cat).length;
+                },
+
+                updateInlinePrice(product, newPrice) {
+                    const price = Math.max(1, Math.round(Number(newPrice) || 0));
+                    product.price = price;
+                    this.hasUnsavedChanges = true;
+                    this.showToast(`تم تعديل سعر "${product.name}" إلى ${price} ج.م`);
+                },
+
+                toggleVisibility(product) {
+                    product.hidden = !product.hidden;
+                    this.hasUnsavedChanges = true;
+                    this.showToast(product.hidden ? 'تم إخفاء القطعة من المتجر' : 'تم إظهار القطعة بالمتجر');
+                },
+
+                openEditModal(product) {
+                    this.editModal.isNew = false;
+                    this.editModal.product = JSON.parse(JSON.stringify(product));
+                    this.editModal.sizesInput = (product.sizes || []).join(', ');
+                    this.editModal.open = true;
+                },
+
+                openAddModal() {
+                    this.editModal.isNew = true;
+                    const nextId = this.products.length > 0 ? Math.max(...this.products.map(p => p.id || 0)) + 1 : 1;
+                    this.editModal.product = {
+                        id: nextId,
+                        name: '',
+                        price: 500,
+                        category: 'dresses',
+                        category_ar: 'فساتين مرسومة',
+                        image: 'products/product-57.jpg',
+                        sizes: ['S', 'M', 'L'],
+                        description: '',
+                        hidden: false
+                    };
+                    this.editModal.sizesInput = 'S, M, L';
+                    this.editModal.open = true;
+                },
+
+                onCategoryChange() {
+                    const catMap = {
+                        'dresses': 'فساتين مرسومة',
+                        'abayas': 'عبايات فنية',
+                        'scarves': 'إسكارفات مطرزة',
+                        'accessories': 'إكسسوارات وحقائب'
+                    };
+                    this.editModal.product.category_ar = catMap[this.editModal.product.category] || 'أزياء';
+                },
+
+                saveProductModal() {
+                    const p = this.editModal.product;
+                    p.sizes = this.editModal.sizesInput.split(',').map(s => s.trim()).filter(Boolean);
+                    if (p.sizes.length === 0) p.sizes = ['S', 'M', 'L'];
+
+                    if (this.editModal.isNew) {
+                        this.products.unshift(p);
+                        this.showToast('تمت إضافة القطعة بنجاح! اضغط حفظ لتطبيق التعديلات.');
+                    } else {
+                        const idx = this.products.findIndex(x => x.id === p.id);
+                        if (idx !== -1) {
+                            this.products[idx] = p;
+                            this.showToast('تم تحديث تفاصيل القطعة.');
+                        }
+                    }
+                    this.hasUnsavedChanges = true;
+                    this.editModal.open = false;
+                },
+
+                confirmDelete(product) {
+                    this.deleteModal.product = product;
+                    this.deleteModal.open = true;
+                },
+
+                executeDelete() {
+                    if (!this.deleteModal.product) return;
+                    this.products = this.products.filter(p => p.id !== this.deleteModal.product.id);
+                    this.hasUnsavedChanges = true;
+                    this.deleteModal.open = false;
+                    this.showToast('تم حذف القطعة بنجاح.');
+                },
+
+                async saveProducts() {
+                    this.saving = true;
+                    const token = sessionStorage.getItem('tasbeha_admin_token');
+
+                    try {
+                        const res = await fetch('/api/admin/products', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': 'Bearer ' + token
+                            },
+                            body: JSON.stringify({ products: this.products })
+                        });
+
+                        const data = await res.json();
+                        if (res.ok && data.success) {
+                            this.hasUnsavedChanges = false;
+                            this.showToast('تم حفظ كافة التعديلات في المتجر وقاعدة البيانات بنجاح! 💾');
+                        } else {
+                            this.showToast(data.error || 'فشل في حفظ التعديلات', 'error');
+                        }
+                    } catch (e) {
+                        this.showToast('خطأ في الاتصال أثناء حفظ البيانات', 'error');
+                    } finally {
+                        this.saving = false;
+                    }
+                },
+
+                openSyncModal() {
+                    this.syncModal.open = true;
+                },
+
+                async executeSync() {
+                    if (!this.syncModal.token) {
+                        this.showToast('يرجى كتابة GitHub Token للمزامنة', 'error');
+                        return;
+                    }
+                    localStorage.setItem('tasbeha_gh_token', this.syncModal.token);
+                    this.syncModal.loading = true;
+
+                    // First save local changes
+                    if (this.hasUnsavedChanges) {
+                        await this.saveProducts();
+                    }
+
+                    const token = sessionStorage.getItem('tasbeha_admin_token');
+                    try {
+                        const res = await fetch('/api/admin/sync', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': 'Bearer ' + token
+                            },
+                            body: JSON.stringify({ githubToken: this.syncModal.token })
+                        });
+
+                        const data = await res.json();
+                        if (data.success) {
+                            this.syncModal.open = false;
+                            this.showToast(data.message);
+                        } else {
+                            this.showToast(data.message || 'فشل المزامنة مع GitHub', 'error');
+                        }
+                    } catch (e) {
+                        this.showToast('خطأ في الاتصال مع خادم المزامنة', 'error');
+                    } finally {
+                        this.syncModal.loading = false;
+                    }
+                },
+
+                downloadBackup() {
+                    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.products, null, 2));
+                    const downloadAnchor = document.createElement('a');
+                    downloadAnchor.setAttribute("href", dataStr);
+                    downloadAnchor.setAttribute("download", `tasbeha-products-backup-${new Date().toISOString().slice(0,10)}.json`);
+                    document.body.appendChild(downloadAnchor);
+                    downloadAnchor.click();
+                    downloadAnchor.remove();
+                    this.showToast('تم تحميل نسخة المنتجات الاحتياطية بنجاح ✓');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

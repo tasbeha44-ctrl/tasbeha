@@ -1,0 +1,9 @@
+{
+  "name": "tasbeha",
+  "version": "1.0.0",
+  "description": "تسبيحة - أزياء هاند ميد فريدة",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}
