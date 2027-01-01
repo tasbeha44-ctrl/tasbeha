@@ -4,3 +4,6 @@ dist/
 *.log
 .vercel/
 data/
+
+.wrangler/
+.dev.vars*

@@ -6,17 +6,23 @@
   "scripts": {
     "build": "node build.cjs",
     "start": "node serve.cjs",
-    "test": "node --test tests/store.test.cjs tests/catalog-store.test.cjs"
+    "test": "node --test tests/store.test.cjs tests/catalog-store.test.cjs",
+    "build:cloudflare": "node cloudflare/build.cjs",
+    "test:cloudflare": "node cloudflare/test-local.cjs"
   },
   "dependencies": {
     "alpinejs": "3.17.6",
     "pg": "8.23.1"
   },
   "devDependencies": {
-    "tailwindcss": "3.4.19"
+    "tailwindcss": "3.4.19",
+    "wrangler": "4.177.0"
   },
   "private": true,
   "engines": {
     "node": ">=22"
+  },
+  "overrides": {
+    "ws": "8.23.4"
   }
 }
