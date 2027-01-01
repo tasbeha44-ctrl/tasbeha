@@ -1,30 +1,57 @@
 {
-  
   "version": 2,
   "cleanUrls": true,
   "rewrites": [
+    {
+      "source": "/p/:id",
+      "destination": "/api/index?productPageId=:id"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/index?sitemap=1"
+    },
     {
       "source": "/api/(.*)",
       "destination": "/api/index"
     },
     {
       "source": "/tasbeha-admin",
-      "destination": "/admin.html"
+      "destination": "/admin"
     }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+        }
       ]
     },
     {
       "source": "/(admin|admin\\.html|tasbeha-admin)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
       ]
     },
     {
@@ -45,5 +72,12 @@
         }
       ]
     }
-  ]
+  ],
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "products.json"
+    }
+  }
 }

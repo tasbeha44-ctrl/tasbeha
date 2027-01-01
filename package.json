@@ -4,6 +4,19 @@
   "description": "تسبيحة - أزياء هاند ميد فريدة",
   "main": "index.html",
   "scripts": {
-    "start": "npx serve ."
+    "build": "node build.cjs",
+    "start": "node serve.cjs",
+    "test": "node --test tests/store.test.cjs tests/catalog-store.test.cjs"
+  },
+  "dependencies": {
+    "alpinejs": "3.17.6",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.19"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
   }
 }

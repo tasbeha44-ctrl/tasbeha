@@ -6,7 +6,7 @@
     <title>تسبيحة | Tasbeha - أزياء هاند ميد وفن ترتديه</title>
     <meta name="description" content="تسبيحة - براند أزياء هاند ميد مصري أصيل. فساتين مرسومة يدوياً، عبايات فنية، إسكارفات مطرزة بالأحجار، وإكسسوارات فريدة. كل قطعة لوحة فنية خاصة بك.">
     <meta name="keywords" content="تسبيحة, tasbeha, هاند ميد, ملابس مرسومة, عبايات فنية, فساتين هاند ميد, إسكارف مطرز, أزياء مصرية, handmade fashion egypt">
-    
+
     <!-- Open Graph / Social -->
     <link rel="canonical" href="https://tasbeha.vercel.app/">
     <meta property="og:url" content="https://tasbeha.vercel.app/">
@@ -24,61 +24,18 @@
     <meta name="twitter:image" content="https://tasbeha.vercel.app/products/product-57.jpg">
     <meta name="theme-color" content="#c4693e">
     <link rel="icon" type="image/jpeg" href="logo.jpg">
-    
+
     <!-- Preload Hero Image -->
     <link rel="preload" as="image" href="products/product-57.jpg">
-    
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    
+
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#fdf8f6',
-                            100: '#f9ece4',
-                            200: '#f3d5c4',
-                            300: '#e8b598',
-                            400: '#d4845a',
-                            500: '#c4693e',
-                            600: '#b55a34',
-                            700: '#97482d',
-                            800: '#7a3c2a',
-                            900: '#643425',
-                            950: '#361912',
-                        },
-                        gold: {
-                            50: '#fefce8',
-                            100: '#fef9c3',
-                            200: '#fef08a',
-                            300: '#fde047',
-                            400: '#facc15',
-                            500: '#d4a017',
-                            600: '#b8860b',
-                            700: '#92700c',
-                            800: '#7a5f11',
-                            900: '#674e14',
-                        },
-                        cream: '#faf7f2',
-                        charcoal: '#22201e',
-                        warmgray: '#f5f0eb'
-                    },
-                    fontFamily: {
-                        arabic: ['Almarai', 'sans-serif'],
-                        display: ['Playfair Display', 'serif'],
-                        calligraphy: ['Amiri', 'serif'],
-                    },
-                }
-            }
-        }
-    </script>
-    
+    <link rel="stylesheet" href="/assets/store.css">
+
     <!-- Structured Data for SEO (JSON-LD) -->
     <script type="application/ld+json">
     {
@@ -86,9 +43,9 @@
       "@type": "Store",
       "name": "تسبيحة - Tasbeha",
       "description": "براند أزياء هاند ميد مصري أصيل. فساتين مرسومة يدوياً، عبايات فنية، إسكارفات مطرزة بالأحجار.",
-      "url": "https://tasbeha-eg.vercel.app",
-      "logo": "https://tasbeha-eg.vercel.app/logo.jpg",
-      "image": "https://tasbeha-eg.vercel.app/products/product-57.jpg",
+      "url": "https://tasbeha.vercel.app",
+      "logo": "https://tasbeha.vercel.app/logo.jpg",
+      "image": "https://tasbeha.vercel.app/products/product-57.jpg",
       "telephone": "+201131304107",
       "address": {
         "@type": "PostalAddress",
@@ -104,15 +61,15 @@
       }
     }
     </script>
-    
+
     <!-- Alpine.js -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="/assets/alpine.min.js"></script>
 
     <style>
         body { font-family: 'Almarai', sans-serif; }
         .font-display { font-family: 'Playfair Display', serif; }
         .font-calligraphy { font-family: 'Amiri', serif; }
-        
+
         /* Custom Animations */
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(28px); }
@@ -123,7 +80,7 @@
             50% { box-shadow: 0 0 28px rgba(196, 105, 62, 0.6); }
         }
         .animate-fadeInUp { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        
+
         .hero-bg {
             background: radial-gradient(circle at 85% 20%, rgba(243, 213, 196, 0.6) 0%, transparent 50%),
                         radial-gradient(circle at 15% 80%, rgba(232, 181, 152, 0.4) 0%, transparent 45%),
@@ -149,7 +106,7 @@
         .product-card:hover .product-img {
             transform: scale(1.06);
         }
-        
+
         .reveal {
             opacity: 0;
             transform: translateY(24px);
@@ -159,12 +116,12 @@
             opacity: 1;
             transform: translateY(0);
         }
-        
+
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #faf7f2; }
         ::-webkit-scrollbar-thumb { background: #d4845a; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #c4693e; }
-        
+
         .whatsapp-pulse {
             animation: pulse-ring 2.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
         }
@@ -173,24 +130,36 @@
             70% { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
             100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
         }
+      .shop-controls{display:flex;flex-wrap:wrap;gap:10px;margin:-16px 0 24px;padding:14px;background:white;border:1px solid #f3d5c4;border-radius:18px;align-items:center;font-size:13px}
+      .shop-controls select,.shop-controls button{padding:10px;min-height:44px;border:1px solid #e8b598;border-radius:12px;background:#fff;color:#22201e}.shop-controls label{display:flex;gap:7px;align-items:center}.shop-controls .selected{background:#643425;color:white}
+      .favorite-btn{position:absolute;top:10px;left:10px;min-width:44px;min-height:44px;border-radius:50%;background:white;color:#97482d;font-size:26px;z-index:2;box-shadow:0 2px 8px #0002}
+      button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #97482d;outline-offset:3px}
+      @media(max-width:640px){.shop-controls label{width:100%;justify-content:space-between}.shop-controls select{flex:1}.favorite-btn{min-width:44px;min-height:44px}.product-card .p-4{padding:10px}.product-card button{min-width:44px;min-height:44px}#products{padding-top:40px}.whatsapp-pulse{bottom:18px}}
+      @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+    .craft-edit{padding:clamp(36px,6vw,80px) 16px;background:#f1e9de}.craft-edit-inner{max-width:1200px;margin:auto}.craft-edit-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.craft-edit-head span{color:#97482d;font-size:12px;font-weight:800}.craft-edit-head h2{font-size:clamp(26px,4vw,38px);font-weight:900;color:#32251e;margin:4px 0}.craft-edit-head p{color:#655b55;font-size:14px}.collection-all{white-space:nowrap;border:1px solid #97482d;padding:12px 18px;border-radius:30px;color:#97482d;font-weight:700;min-height:44px}.craft-edit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.craft-edit-card{text-align:right;overflow:hidden;background:white;border:1px solid #e4d6c8;border-radius:18px;transition:transform .2s,box-shadow .2s}.craft-edit-card:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 9px 20px #6434251a}.craft-edit-card:disabled{opacity:.65;cursor:not-allowed}.craft-edit-image{aspect-ratio:4/3;background:#f8f1e9;overflow:hidden}.craft-edit-image img{width:100%;height:100%;object-fit:cover;object-position:center 35%}.craft-edit-copy{padding:15px;display:flex;align-items:center;justify-content:space-between;gap:8px}.craft-edit-copy span{font-weight:800;color:#412c21;font-size:15px}.craft-edit-copy small{color:#97482d;font-weight:700;font-size:11px;white-space:nowrap}.recently-viewed{margin:30px 0;padding:20px;background:#fff;border:1px solid #e4d6c8;border-radius:18px}.recently-viewed h3{font-weight:800;font-size:20px}.recent-row{display:flex;gap:10px;overflow:auto;padding:12px 0;scroll-snap-type:x mandatory}.recent-card{flex:0 0 134px;text-align:right;scroll-snap-align:start}.recent-card img{aspect-ratio:4/3;width:100%;object-fit:contain;background:#f5eee7;border-radius:12px}.recent-card span{display:block;font-weight:700;font-size:12px;line-height:1.4;padding:5px 0}.collection-active{margin:0 0 18px;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:14px;background:#fff1e5;color:#703d29;font-size:13px;font-weight:800}
+    @media(max-width:700px){.craft-edit-head{align-items:start;flex-direction:column;gap:12px}.craft-edit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.craft-edit-copy{padding:10px;flex-wrap:wrap;gap:3px}.craft-edit-copy span{font-size:13px}.craft-edit-image{aspect-ratio:1/1}.recently-viewed{padding:14px}.collection-all{width:100%}}
+    .mobile-shop-nav{display:none}@media(max-width:767px){body{padding-bottom:66px}.mobile-shop-nav{position:fixed;bottom:0;right:0;left:0;z-index:45;background:#fffaf5;border-top:1px solid #f3d5c4;display:flex;justify-content:space-around;gap:4px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #64342515}.mobile-shop-nav a,.mobile-shop-nav button{flex:1;min-height:44px;padding:10px;border-radius:10px;font-weight:700;color:#643425;text-align:center;font-size:13px}.mobile-shop-nav button:last-child{background:#97482d;color:white}.whatsapp-pulse{bottom:80px!important}}
+      #home{background:linear-gradient(130deg,#f9eee6 0%,#faf7f2 63%,#f3d5c4 100%)}#home h1{letter-spacing:-.02em}#home .font-calligraphy{font-size:1.1em}#products .product-card{border-radius:18px}.product-card .product-img{background:#f7f2ec}.product-card:hover{box-shadow:0 14px 26px #64342515}
+      @media(max-width:767px){#home{padding:26px 0 36px}#home .grid{gap:20px}#home h1{font-size:clamp(32px,8vw,42px);margin-bottom:12px}#home p{margin-bottom:12px}#home .animate-fadeInUp>div:nth-of-type(2){margin-bottom:14px}#home .md\\:col-span-5 .shadow-2xl{max-height:420px}#home .md\\:col-span-5 .absolute.-bottom-6{display:none}}
+    @media(max-width:767px){.whatsapp-pulse{display:none!important}#products .overflow-x-auto{scrollbar-width:none}#products .overflow-x-auto::-webkit-scrollbar{display:none}.shop-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}.shop-controls label{flex-direction:column;align-items:stretch;width:auto;font-size:12px}.shop-controls select{width:100%;min-width:0;font-size:12px}.shop-controls button{font-size:12px;min-height:40px}.mobile-shop-nav a,.mobile-shop-nav button{padding:8px 2px;font-size:12px;white-space:nowrap}}
     </style>
 </head>
-<body class="bg-cream text-charcoal antialiased overflow-x-hidden" 
-          x-data="store()" 
-          x-init="init()" 
-          @keydown.escape.window="productModal = false; cartOpen = false; menuOpen = false"
-          :class="{ 'overflow-hidden': productModal || cartOpen }"
+<body class="bg-cream text-charcoal antialiased overflow-x-hidden"
+          x-data="store()"
+          x-init="init()"
+          @keydown.escape.window="productModal = false; cartOpen = false; menuOpen = false; checkoutOpen=false"
+          :class="{ 'overflow-hidden': productModal || cartOpen || checkoutOpen }"
           x-cloak>
 
     <!-- ==================== TOP PROMO BANNER ==================== -->
     <div class="bg-gradient-to-r from-brand-700 via-brand-600 to-brand-700 text-white text-xs py-2.5 px-4 text-center border-b border-brand-800/40 shadow-sm relative overflow-hidden">
         <div class="max-w-7xl mx-auto flex items-center justify-between relative z-10">
-            <span class="hidden md:inline text-brand-100 font-medium">✨ كل قطعة هاند ميد مصنوعة بحرفية يدوية وتطريز متقن</span>
+            <span class="hidden md:inline text-brand-100 font-medium">✨ تشكيلات أزياء بتفاصيل فنية مميزة</span>
             <span class="mx-auto md:mx-0 font-bold tracking-wide flex items-center gap-1.5">
                 <span>🚚</span>
-                <span>عرض الافتتاح لفترة محدودة:</span>
-                <span class="bg-amber-400 text-charcoal px-2 py-0.5 rounded-full font-black text-[11px] shadow-sm">شحن مجاني لكافة المحافظات</span>
-                <span class="hidden sm:inline text-brand-100 font-normal">| الدفع عند الاستلام 💵</span>
+                <span>اطلبي بسهولة:</span>
+                <span class="bg-amber-400 text-charcoal px-2 py-0.5 rounded-full font-black text-[11px] shadow-sm">تأكيد الشحن على واتساب</span>
+                <span class="hidden sm:inline text-brand-100 font-normal">| الدفع بالتنسيق مع الفريق 💵</span>
             </span>
             <a href="https://wa.me/201131304107" target="_blank" class="hidden md:inline-flex items-center gap-1 text-white hover:text-amber-200 font-bold transition-colors">
                 <span>استفسار واتساب:</span>
@@ -210,13 +179,13 @@
                     <img src="logo.jpg" alt="تسبيحة - Tasbeha" class="h-11 w-11 object-contain rounded-full shadow-md border border-brand-200 group-hover:scale-105 transition-transform duration-300">
                     <div>
                         <div class="flex items-baseline gap-1.5">
-                            <h1 class="text-xl font-extrabold text-charcoal leading-none tracking-tight">تسبيحة</h1>
+                            <span class="text-xl font-extrabold text-charcoal leading-none tracking-tight">تسبيحة</span>
                             <span class="text-xs text-brand-500 font-bold">هاند ميد</span>
                         </div>
                         <p class="text-[9px] text-brand-600 tracking-[0.25em] font-display font-semibold uppercase">TASBEHA FASHION</p>
                     </div>
                 </a>
-                
+
                 <!-- Desktop Navigation Links -->
                 <div class="hidden md:flex items-center gap-8">
                     <a href="#home" class="text-sm font-semibold hover:text-brand-500 transition-colors">الرئيسية</a>
@@ -225,7 +194,7 @@
                     <a href="#about" class="text-sm font-semibold hover:text-brand-500 transition-colors">عن تسبيحة</a>
                     <a href="#contact" class="text-sm font-semibold hover:text-brand-500 transition-colors">تواصل معنا</a>
                 </div>
-                
+
                 <!-- Cart & Search Actions -->
                 <div class="flex items-center gap-3">
                     <!-- Quick WhatsApp Direct -->
@@ -236,19 +205,19 @@
                     </a>
 
                     <!-- Cart Drawer Trigger -->
-                    <button @click="cartOpen = true" 
+                    <button @click="cartOpen = true"
                             class="relative p-2.5 bg-white hover:bg-brand-50 rounded-full border border-brand-200/80 shadow-sm transition-all hover:scale-105"
                             aria-label="سلة التسوق">
                         <svg class="w-5 h-5 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
                         </svg>
-                        <span x-show="cartCount > 0" 
+                        <span x-show="cartCount > 0"
                               x-text="cartCount"
                               x-transition
                               class="absolute -top-1 -right-1 bg-brand-500 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-md">
                         </span>
                     </button>
-                    
+
                     <!-- Mobile Menu Hamburger -->
                     <button @click="menuOpen = !menuOpen" class="md:hidden p-2 rounded-xl text-charcoal hover:bg-brand-50" aria-label="القائمة">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -258,7 +227,7 @@
                     </button>
                 </div>
             </div>
-            
+
             <!-- Mobile Menu Dropdown -->
             <div x-show="menuOpen" x-transition:enter="transition ease-out duration-200"
                  x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
@@ -291,86 +260,84 @@
     <section id="home" class="relative hero-bg overflow-hidden pt-12 pb-24 md:py-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid md:grid-cols-12 gap-12 items-center">
-                
+
                 <!-- Hero Text Column -->
                 <div class="md:col-span-7 animate-fadeInUp">
                     <div class="inline-flex items-center gap-2 bg-brand-100/90 text-brand-800 px-4 py-1.5 rounded-full text-xs font-bold mb-6 border border-brand-200/60">
                         <span class="w-2 h-2 rounded-full bg-brand-500 animate-ping"></span>
-                        براند هاند ميد مصري أصيل ١٠٠٪
+                        تسبيحة • أزياء بطابع فني
                     </div>
-                    
+
                     <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-charcoal leading-[1.15] mb-6 tracking-tight">
-                        أزياء تفيض بالإبداع،<br>
-                        <span class="text-brand-500 font-calligraphy font-normal italic">كل قطعة لوحة فنية</span><br>
-                        مرسومة ومطرزة بحب
+                        إطلالة تشبهكِ،<br>
+                        <span class="text-brand-600 font-calligraphy font-normal">وتفاصيل بتفرق.</span>
                     </h1>
-                    
+
                     <p class="text-base sm:text-lg text-gray-700 leading-relaxed mb-8 max-w-xl">
-                        في <strong class="text-charcoal font-bold">تسبيحة</strong>، نُحول الأقمشة إلى أعمال فنية فريدة. فساتين مرسومة يدوياً بألوان زاهية ثابتة، عبايات مبتكرة بتطريزات وسلاسل فنية، وإسكارفات مطرزة بالأحجار الكريمة.
+                        اختاري من تشكيلات تسبيحة من الفساتين والعبايات والإكسسوارات بلمسات فنية. اتفرجي على التفاصيل والمقاسات واطلبي القطعة اللي تناسبكِ بسهولة.
                     </p>
-                    
+
                     <div class="flex flex-wrap items-center gap-4 mb-10">
                         <a href="#products" class="bg-brand-500 hover:bg-brand-600 text-white px-8 py-4 rounded-full font-bold shadow-lg shadow-brand-500/25 transition-all hover:-translate-y-0.5 flex items-center gap-2">
-                            <span>تسوقي التشكيلة الآن</span>
+                            <span>اكتشفي التشكيلة</span>
                             <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </a>
-                        
-                        <a href="#about" class="bg-white hover:bg-brand-50 text-charcoal px-7 py-4 rounded-full font-bold border border-brand-200 transition-all shadow-sm">
-                            تعرفي على قصتنا
+
+                        <a href="#faq" class="bg-white hover:bg-brand-50 text-charcoal px-7 py-4 rounded-full font-bold border border-brand-200 transition-all shadow-sm">
+                            مساعدة في الشراء
                         </a>
                     </div>
-                    
+
                     <!-- Trust Badges -->
                     <div class="grid grid-cols-3 gap-4 pt-6 border-t border-brand-200/80 max-w-lg">
                         <div>
-                            <p class="text-2xl font-black text-brand-500">١٠٠٪</p>
-                            <p class="text-xs text-gray-600 font-medium mt-0.5">شغل يدوي فريد</p>
+                            <p class="text-2xl font-black text-brand-500">تفاصيل</p>
+                            <p class="text-xs text-gray-600 font-medium mt-0.5">صور ومقاسات</p>
                         </div>
                         <div>
-                            <p class="text-2xl font-black text-brand-500">٤٠+</p>
-                            <p class="text-xs text-gray-600 font-medium mt-0.5">تصميم حصري</p>
+                            <p class="text-2xl font-black text-brand-500"><span x-text="products.filter(p=>!p.hidden).length"></span></p>
+                            <p class="text-xs text-gray-600 font-medium mt-0.5">قطعة معروضة</p>
                         </div>
                         <div>
-                            <p class="text-2xl font-black text-brand-500">كاش</p>
-                            <p class="text-xs text-gray-600 font-medium mt-0.5">دفع عند الاستلام</p>
+                            <p class="text-2xl font-black text-brand-500">واتساب</p>
+                            <p class="text-xs text-gray-600 font-medium mt-0.5">تأكيد الطلب</p>
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Hero Visual Collage -->
-                <div class="md:col-span-5 relative">
+                <div class="md:col-span-5 relative" x-show="heroProduct">
                     <div class="relative mx-auto max-w-md">
                         <!-- Main Card -->
                         <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white aspect-[3/4] relative group">
-                            <img src="products/product-57.jpg" width="599" height="800" fetchpriority="high" alt="فستان هاند ميد تسبيحة" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <img :src="heroProduct?.image || 'products/product-57.jpg'" width="599" height="800" fetchpriority="high" :alt="heroProduct?.name || 'تسبيحة'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                             <div class="absolute bottom-5 right-5 left-5 text-white">
                                 <span class="bg-brand-500 text-white text-[11px] font-bold px-3 py-1 rounded-full inline-block mb-2">أيقونة تسبيحة</span>
-                                <h3 class="text-xl font-bold">فستان الديك الشعبي الملون</h3>
-                                <p class="text-xs text-white/80">رسم يدوي دقيق على قماش قطني فاخر</p>
+                                <h2 class="text-xl font-bold" x-text="heroProduct?.name"></h2><button type="button" @click="openProduct(heroProduct)" class="mt-3 bg-white text-charcoal px-4 py-2 rounded-full text-xs font-bold">شاهدي تفاصيل القطعة</button>
                             </div>
                         </div>
-                        
+
                         <!-- Floating badge 1 -->
                         <div class="absolute -top-4 -right-4 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 shadow-xl border border-brand-100 flex items-center gap-3">
                             <img src="logo.jpg" alt="" class="w-10 h-10 rounded-full border border-brand-200 object-cover">
                             <div>
-                                <p class="text-xs font-bold text-charcoal">إصدارات محدودة</p>
-                                <p class="text-[10px] text-gray-500">كل قطعة مفيش زيها تانية</p>
+                                <p class="text-xs font-bold text-charcoal">مختارات تسبيحة</p>
+                                <p class="text-[10px] text-gray-500">اكتشفي تفاصيلها</p>
                             </div>
                         </div>
-                        
+
                         <!-- Floating badge 2 -->
                         <div class="absolute -bottom-6 -left-4 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-brand-100">
                             <div class="flex items-center gap-2">
-                                <span class="text-amber-500 text-sm">★★★★★</span>
-                                <span class="text-xs font-bold text-charcoal">تقييم عالي</span>
+                                <span class="text-amber-500 text-sm">♡</span>
+                                <span class="text-xs font-bold text-charcoal">احفظي اختياراتكِ</span>
                             </div>
-                            <p class="text-[11px] text-gray-500 mt-1">خامات وألوان ثابتة ومضمونة</p>
+                            <p class="text-[11px] text-gray-500 mt-1">قارني القطع من المفضلة</p>
                         </div>
                     </div>
                 </div>
-                
+
             </div>
         </div>
     </section>
@@ -383,10 +350,10 @@
                 <h2 class="text-3xl font-extrabold text-charcoal">تسوقي حسب التصنيف المفضل</h2>
                 <p class="text-gray-500 text-sm mt-2">اختاري من بين الفساتين المرسومة، العبايات الراقية، والإكسسوارات المصنوعة يدوياً</p>
             </div>
-            
+
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
                 <!-- Dresses -->
-                <div @click="filterCategory('dresses')" 
+                <div role="button" tabindex="0" @keydown.enter.prevent="filterCategory('dresses')" @keydown.space.prevent="filterCategory('dresses')" @click="filterCategory('dresses')"
                      class="group relative rounded-2xl overflow-hidden aspect-[4/5] cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
                     <img src="products/product-03.jpg" loading="lazy" decoding="async" alt="فساتين مرسومة" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-black/20 to-transparent"></div>
@@ -398,7 +365,7 @@
                 </div>
 
                 <!-- Abayas -->
-                <div @click="filterCategory('abayas')" 
+                <div role="button" tabindex="0" @keydown.enter.prevent="filterCategory('abayas')" @keydown.space.prevent="filterCategory('abayas')" @click="filterCategory('abayas')"
                      class="group relative rounded-2xl overflow-hidden aspect-[4/5] cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
                     <img src="products/product-17.jpg" loading="lazy" decoding="async" alt="عبايات فنية" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-black/20 to-transparent"></div>
@@ -410,7 +377,7 @@
                 </div>
 
                 <!-- Scarves -->
-                <div @click="filterCategory('scarves')" 
+                <div role="button" tabindex="0" @keydown.enter.prevent="filterCategory('scarves')" @keydown.space.prevent="filterCategory('scarves')" @click="filterCategory('scarves')"
                      class="group relative rounded-2xl overflow-hidden aspect-[4/5] cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
                     <img src="products/product-56.jpg" loading="lazy" decoding="async" alt="إسكارفات مطرزة" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-black/20 to-transparent"></div>
@@ -422,7 +389,7 @@
                 </div>
 
                 <!-- Accessories -->
-                <div @click="filterCategory('accessories')" 
+                <div role="button" tabindex="0" @keydown.enter.prevent="filterCategory('accessories')" @keydown.space.prevent="filterCategory('accessories')" @click="filterCategory('accessories')"
                      class="group relative rounded-2xl overflow-hidden aspect-[4/5] cursor-pointer shadow-md hover:shadow-xl transition-all duration-300">
                     <img src="products/product-11.jpg" loading="lazy" decoding="async" alt="إكسسوارات وهاند ميد" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-black/20 to-transparent"></div>
@@ -436,10 +403,24 @@
         </div>
     </section>
 
+    <!-- Shop by the distinct craft and price themes already present in Tasbeha's catalog -->
+    <section class="craft-edit" aria-labelledby="craft-edit-title">
+      <div class="craft-edit-inner">
+        <div class="craft-edit-head"><div><span>اختاري بطريقتك</span><h2 id="craft-edit-title">تفاصيل بتشبهكِ</h2><p>من الرسم والتطريز إلى الكروشيه والهدايا، اكتشفي القطع اللي تناسب ذوقكِ.</p></div><button type="button" @click="selectCollection('')" class="collection-all">كل التشكيلة ←</button></div>
+        <div class="craft-edit-grid">
+          <template x-for="collection in curatedCollections" :key="collection.id">
+            <button type="button" class="craft-edit-card" @click="selectCollection(collection.id)" :aria-label="'تصفحي '+collection.title" :disabled="!collection.count">
+              <div class="craft-edit-image"><img :src="collection.image" :alt="collection.title" loading="lazy" decoding="async"></div>
+              <div class="craft-edit-copy"><span x-text="collection.title"></span><small x-text="collection.count+' قطعة'"></small></div>
+            </button>
+          </template>
+        </div>
+      </div>
+    </section>
     <!-- ==================== PRODUCTS CATALOG SECTION ==================== -->
     <section id="products" class="py-20 bg-cream">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
+
             <!-- Section Header & Controls -->
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
                 <div>
@@ -448,12 +429,12 @@
                     <p class="text-gray-600 text-sm mt-1">تصفحي القطع، اختاري مقاسك، واطلبيها مباشرة بكل سهولة</p>
                     <p class="text-brand-600 font-bold text-xs mt-2" x-text="'عرض ' + displayedProducts.length + ' من ' + filteredProducts.length + ' قطعة فنية'"></p>
                 </div>
-                
+
                 <!-- Search & Filters Container -->
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                     <!-- Search Input -->
                     <div class="relative w-full sm:w-64">
-                        <input type="text" x-model="searchQuery" placeholder="ابحثي عن فستان، عباية..."
+                        <input type="text" x-model="searchQuery" @input="displayLimit=12" aria-label="ابحثي في التشكيلة" placeholder="ابحثي بالاسم أو اللون أو رقم القطعة..."
                                class="w-full pl-9 pr-4 py-2.5 text-sm bg-white border border-brand-200 rounded-full focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-sm transition-all">
                         <svg class="w-4 h-4 text-gray-400 absolute left-3 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -491,39 +472,52 @@
                 </div>
             </div>
 
+            <div x-show="activeCollection" class="collection-active" role="status"><span x-text="'تشكيلة: '+collectionTitle"></span><button @click="selectCollection('')" class="underline p-2">إلغاء التشكيلة</button></div>
+            <div class="shop-controls" aria-label="تصفية المنتجات">
+              <label>الترتيب <select x-model="sortOrder" @change="displayLimit=12"><option value="featured">مختارات تسبيحة</option><option value="price-asc">السعر: الأقل أولاً</option><option value="price-desc">السعر: الأعلى أولاً</option></select></label>
+              <label>المقاس <select x-model="sizeFilter" @change="displayLimit=12"><option value="">كل المقاسات</option><template x-for="size in availableSizes" :key="size"><option :value="size" x-text="size"></option></template></select></label>
+              <label>الميزانية <select x-model="maxPrice" @change="displayLimit=12"><option value="">أي سعر</option><option value="300">حتى 300 ج.م</option><option value="500">حتى 500 ج.م</option><option value="800">حتى 800 ج.م</option><option value="1000">حتى 1000 ج.م</option><option value="1500">حتى 1500 ج.م</option></select></label>
+              <label>التوفر <select x-model="stockFilter" @change="displayLimit=12"><option value="">الكل</option><option value="confirmed">متوفر مؤكد</option><option value="inquiry">يحتاج تأكيد</option><option value="unavailable">غير متاح</option></select></label>
+              <button @click="favoritesOnly=!favoritesOnly;displayLimit=12" :aria-pressed="favoritesOnly" :class="favoritesOnly?'selected':''">♡ المفضلة <span x-text="saved.length"></span></button>
+              <button @click="resetFilters()">إعادة ضبط</button>
+            </div>
+            <p x-show="catalogSource==='pending'" class="bg-white rounded-xl p-5 text-gray-600">جاري تحميل التشكيلة...</p>
+            <p x-show="catalogSource==='snapshot'" class="bg-brand-50 rounded-xl p-4 text-sm">المعروض نسخة الكتالوج الأخيرة. اسألي على واتساب لتأكيد التوفر والسعر؛ إتمام السلة يعود عند الاتصال.</p>
+            <p x-show="catalogSource==='failed'" class="bg-brand-50 rounded-xl p-4 text-sm">تعذر تحميل التشكيلة الآن. أعيدي تحميل الصفحة أو تواصلي مع تسبيحة على واتساب.</p>
             <!-- Empty Search State -->
-            <div x-show="filteredProducts.length === 0" class="text-center py-16 bg-white rounded-3xl border border-brand-100">
+            <div x-show="catalogSource!=='pending'&&catalogSource!=='failed'&&filteredProducts.length === 0" class="text-center py-16 bg-white rounded-3xl border border-brand-100">
                 <div class="w-16 h-16 bg-brand-50 text-brand-500 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">؟</div>
                 <h3 class="text-lg font-bold text-charcoal">لا توجد منتجات مطابقة للبحث</h3>
                 <p class="text-gray-500 text-sm mt-1">جربي كلمات بحث أخرى أو اختاري تصنيفاً مختلفاً</p>
-                <button @click="searchQuery = ''; activeCategory = 'all'" class="mt-4 px-5 py-2 bg-brand-500 text-white rounded-full text-xs font-bold hover:bg-brand-600 transition-colors">
+                <button @click="resetFilters()" class="mt-4 px-5 py-2 bg-brand-500 text-white rounded-full text-xs font-bold hover:bg-brand-600 transition-colors">
                     عرض جميع المنتجات
                 </button>
             </div>
-            
+
             <!-- Products Grid -->
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
                 <template x-for="product in displayedProducts" :key="product.id">
                     <div class="product-card group bg-white rounded-2xl overflow-hidden border border-brand-100/80 shadow-sm flex flex-col cursor-pointer"
-                         @click="openProduct(product)">
-                        
+                         @click="openProduct(product)" tabindex="0" @keydown.enter.self="openProduct(product)">
+
                         <!-- Image Container with Aspect Ratio -->
                         <div class="relative overflow-hidden aspect-[3/4] bg-warmgray">
-                            <img :src="product.image" :alt="product.name" 
-                                 class="product-img w-full h-full object-cover object-center transition-transform duration-700"
-                                 loading="lazy"
+                            <img :src="product.image" :alt="product.name"
+                                 class="product-img w-full h-full object-contain object-center transition-transform duration-700"
+                                 loading="lazy" decoding="async"
                                  onerror="this.style.objectFit='contain'; this.style.background='#f5f0eb'">
-                            
+
                             <!-- Overlay on hover -->
                             <div class="absolute inset-0 bg-charcoal/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                                 <span class="bg-white/95 text-charcoal font-bold text-xs px-4 py-2 rounded-full shadow-lg transform translate-y-3 group-hover:translate-y-0 transition-transform duration-300">
                                     معاينة القطعة 👁️
                                 </span>
                             </div>
-                            
+
+                            <button class="favorite-btn" @click.stop="toggleSaved(product)" :aria-label="saved.includes(product.id)?'إزالة من المفضلة':'إضافة للمفضلة'" :aria-pressed="saved.includes(product.id)" x-text="saved.includes(product.id)?'♥':'♡'"></button>
                             <!-- Badges -->
                             <div class="absolute top-3 right-3 flex flex-col gap-1.5">
-                                <span x-show="product.badge" class="bg-brand-500 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm" x-text="product.badge"></span>
+                                <span x-show="product.badge && !['الأكثر مبيعاً','الأكثر طلباً','أكثر طلباً'].includes(product.badge)" class="bg-brand-500 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm" x-text="product.badge"></span>
                                 <span x-show="product.isHandmade" class="bg-charcoal/80 text-white text-[9px] font-medium px-2 py-0.5 rounded-full backdrop-blur-sm">يدوي</span>
                             </div>
                         </div>
@@ -535,20 +529,20 @@
                                 <h3 class="font-bold text-sm text-charcoal leading-snug line-clamp-2 min-h-[2.5rem] group-hover:text-brand-500 transition-colors" x-text="product.name"></h3>
                                 <p class="text-xs text-gray-500 mt-1 line-clamp-2" x-text="product.description"></p>
                             </div>
-                            
+
                             <div class="mt-4 pt-3 border-t border-brand-50 flex items-center justify-between">
                                 <div>
                                     <span class="text-xs text-gray-400 block -mb-0.5">السعر</span>
-                                    <span class="text-base font-extrabold text-brand-600" x-text="product.price + ' ج.م'"></span>
+                                    <span class="text-base font-extrabold text-brand-600" x-text="product.price + ' ج.م'"></span><p class="text-[10px] mt-1" :class="product.stock===0?'text-red-700':'text-gray-500'" x-text="availabilityText(product)"></p>
                                 </div>
-                                
+
                                 <div class="flex items-center gap-1.5">
                                     <button @click.stop="quickWhatsApp(product)"
                                             class="w-9 h-9 bg-green-50 hover:bg-green-500 text-green-600 hover:text-white rounded-full flex items-center justify-center transition-colors shadow-sm"
-                                            title="طلب فوري عبر واتساب">
+                                            title="استفسار عبر واتساب">
                                         <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                                     </button>
-                                    
+
                                     <button @click.stop="addToCart(product)"
                                             class="w-9 h-9 bg-brand-50 hover:bg-brand-500 text-brand-600 hover:text-white rounded-full flex items-center justify-center transition-colors shadow-sm"
                                             title="إضافة للسلة">
@@ -562,9 +556,14 @@
                 </template>
             </div>
 
+            <section x-show="recentProducts.length>0" class="recently-viewed" aria-label="شاهدتي مؤخرًا">
+                <div class="flex items-center justify-between gap-2"><h3>شاهدتي مؤخرًا</h3><button type="button" @click="clearRecent()" class="text-xs underline text-gray-600 p-2">مسح السجل على هذا الجهاز</button></div>
+                <p class="text-xs text-gray-500">ارجعي للقطع اللي عجبتك من غير ما تدوري من جديد.</p>
+                <div class="recent-row"><template x-for="p in recentProducts" :key="p.id"><button type="button" @click="openProduct(p)" class="recent-card"><img :src="p.image" :alt="p.name" loading="lazy" decoding="async"><span x-text="p.name"></span><small class="text-brand-600 font-bold" x-text="p.price+' ج.م'"></small></button></template></div>
+            </section>
             <!-- ==================== LOAD MORE BUTTON ==================== -->
             <div x-show="displayLimit < filteredProducts.length" class="text-center mt-12 mb-4">
-                <button @click="displayLimit += 12" 
+                <button @click="displayLimit += 12"
                         class="inline-flex items-center gap-3 px-8 py-3.5 bg-white hover:bg-brand-50 text-brand-700 border-2 border-brand-400/80 hover:border-brand-500 font-extrabold text-sm rounded-full shadow-md hover:shadow-lg transition-all duration-300 transform active:scale-95 group">
                     <span>عرض المزيد من الموديلات والقطع الفنية</span>
                     <span class="text-xs bg-brand-500 text-white font-bold px-3 py-1 rounded-full group-hover:bg-brand-600 transition-colors"
@@ -582,35 +581,35 @@
     <section id="craft" class="py-20 bg-gradient-to-b from-[#1c1917] via-[#24201d] to-[#1c1917] text-stone-100 relative overflow-hidden border-y border-stone-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid md:grid-cols-2 gap-12 items-center">
-                
+
                 <div class="reveal">
                     <span class="text-amber-400 font-extrabold text-xs tracking-widest uppercase bg-amber-400/10 px-3 py-1 rounded-full border border-amber-400/20 inline-block mb-3">فن الهاند ميد والمصنعية</span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold mt-1 mb-6 leading-tight text-white">
-                        لماذا كل قطعة من <span class="text-amber-300 underline decoration-brand-500 underline-offset-4">تسبيحة</span> هي تحفة فنية لا تتكرر؟
+                        إيه اللي يميّز تفاصيل <span class="text-amber-300 underline decoration-brand-500 underline-offset-4">تسبيحة</span>؟
                     </h2>
-                    
+
                     <div class="space-y-6 text-stone-200 text-sm leading-relaxed">
                         <div class="flex items-start gap-4 bg-white/5 p-4 rounded-2xl border border-white/10 backdrop-blur-sm">
                             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400/30 to-brand-500/30 text-amber-300 flex items-center justify-center shrink-0 text-2xl border border-amber-400/30 shadow-inner">🎨</div>
                             <div>
-                                <h3 class="font-extrabold text-white text-base">رسم يدوي دقيق بالفرشاة</h3>
-                                <p class="text-stone-300 mt-1.5 leading-relaxed">كل رسمة يتم تخطيطها وتلوينها يدوياً بواسطة فنانين متخصصين، باستخدام ألوان قماش إيطالية خاصة لا تبهت ومقاومة للغسيل المتكرر.</p>
+                                <h3 class="font-extrabold text-white text-base">رسومات وتفاصيل فنية</h3>
+                                <p class="text-stone-300 mt-1.5 leading-relaxed">اختاري من قطع برسوم لافتة مستوحاة من الفن الشعبي والألوان. اسألي تسبيحة عن الخامة وطريقة العناية بكل قطعة.</p>
                             </div>
                         </div>
 
                         <div class="flex items-start gap-4 bg-white/5 p-4 rounded-2xl border border-white/10 backdrop-blur-sm">
                             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400/30 to-brand-500/30 text-amber-300 flex items-center justify-center shrink-0 text-2xl border border-amber-400/30 shadow-inner">💎</div>
                             <div>
-                                <h3 class="font-extrabold text-white text-base">تطريز يدوي بأحجار كريمة وكريستال</h3>
-                                <p class="text-stone-300 mt-1.5 leading-relaxed">إسكارفاتنا وعباياتنا تُطرز يدوياً بحبات الأحجار والكريستال اللامع لتمنحك حضوراً فاخراً ومتميزاً في كل مناسبة.</p>
+                                <h3 class="font-extrabold text-white text-base">تطريز ولمسات لامعة</h3>
+                                <p class="text-stone-300 mt-1.5 leading-relaxed">الإكسسوارات والإسكارفات والعبايات بتفاصيل مختلفة، من التطريز إلى الخرز والكروشيه؛ راجعي صور القطعة وتفاصيلها قبل الاختيار.</p>
                             </div>
                         </div>
 
                         <div class="flex items-start gap-4 bg-white/5 p-4 rounded-2xl border border-white/10 backdrop-blur-sm">
                             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400/30 to-brand-500/30 text-amber-300 flex items-center justify-center shrink-0 text-2xl border border-amber-400/30 shadow-inner">✨</div>
                             <div>
-                                <h3 class="font-extrabold text-white text-base">إصدارات محدودة ومقاسات مخصصة</h3>
-                                <p class="text-stone-300 mt-1.5 leading-relaxed">نحن لا ننتج كميات تجارية مكررة، بل قطعاً مميزة ومعدودة مع إمكانية تفصيلها على مقاسك الخاص بالضبط مجاناً.</p>
+                                <h3 class="font-extrabold text-white text-base">مقاسات وتفاصيل حسب القطعة</h3>
+                                <p class="text-stone-300 mt-1.5 leading-relaxed">لكل موديل تفاصيله ومقاساته؛ تواصلي معنا للتأكد من التوفر وإمكانية التفصيل قبل الطلب.</p>
                             </div>
                         </div>
                     </div>
@@ -637,13 +636,13 @@
     <section id="about" class="py-20 bg-warmgray/60">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid md:grid-cols-12 gap-12 items-center">
-                
+
                 <div class="md:col-span-5 reveal">
                     <div class="relative">
                         <img src="products/product-31.jpg" loading="lazy" decoding="async" alt="براند تسبيحة" class="rounded-3xl shadow-xl w-full h-[450px] object-cover border-4 border-white">
                         <div class="absolute -bottom-6 -right-6 bg-brand-500 text-white p-5 rounded-2xl shadow-lg text-center">
-                            <span class="block text-3xl font-black">١٠٠٪</span>
-                            <span class="text-xs font-bold text-brand-100">صنع في مصر</span>
+                            <span class="block text-3xl font-black">فن</span>
+                            <span class="text-xs font-bold text-brand-100">بطابع مصري</span>
                         </div>
                     </div>
                 </div>
@@ -651,12 +650,12 @@
                 <div class="md:col-span-7 reveal">
                     <span class="text-brand-500 font-bold text-xs tracking-widest uppercase">حكايتنا</span>
                     <h2 class="text-3xl font-extrabold text-charcoal mt-1 mb-4">تسبيحة — حين تصبح الأزياء لوحة تعبر عنكِ</h2>
-                    
+
                     <p class="text-gray-600 leading-relaxed text-sm mb-4">
                         انطلقت فكرة <strong class="text-charcoal font-bold">تسبيحة</strong> من شغف عميق بالتراث المصري الأصيل والفن التشكيلي المعاصر. أردنا أن نقدم بديلاً حقيقياً للملابس التجارية المكررة، عبر قطع هاند ميد فريدة تنبض بالألوان والحياة.
                     </p>
                     <p class="text-gray-600 leading-relaxed text-sm mb-6">
-                        كل تصميم نبتكره يحمل في طياته ساعات طويلة من العمل اليدوي المتقن؛ من اختيار أنقى خامات القطن والكتان والكريب، إلى رسم الخطوط بالفرشاة وغزل السلاسل وتطريز الأحجار الكريمة، لتصل إليكِ قطعة فنية تليق بذوقك الرفيع.
+                        بنختار تشكيلات بتجمع بين الملابس العملية ولمسات فنية مختلفة، من الرسومات والألوان إلى التطريز والكروشيه. هدفنا إنك تلاقي القطعة اللي تشبه ذوقك، وتعرفي تفاصيلها قبل ما تطلبي.
                     </p>
 
                     <div class="grid grid-cols-3 gap-4 border-t border-brand-200/60 pt-6">
@@ -666,11 +665,11 @@
                         </div>
                         <div class="bg-white p-4 rounded-xl border border-brand-100 text-center">
                             <span class="text-2xl block mb-1">🖌️</span>
-                            <p class="text-xs font-bold text-charcoal">ألوان ثابتة</p>
+                            <p class="text-xs font-bold text-charcoal">تفاصيل وألوان مميزة</p>
                         </div>
                         <div class="bg-white p-4 rounded-xl border border-brand-100 text-center">
                             <span class="text-2xl block mb-1">📦</span>
-                            <p class="text-xs font-bold text-charcoal">تغليف هدايا فاخر</p>
+                            <p class="text-xs font-bold text-charcoal">اختيارات مناسبة للهدايا</p>
                         </div>
                     </div>
                 </div>
@@ -679,60 +678,10 @@
         </div>
     </section>
 
-    <!-- ==================== CUSTOMER TESTIMONIALS ==================== -->
-    <section class="py-16 bg-white border-t border-brand-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-xl mx-auto mb-12">
-                <span class="text-brand-500 font-bold text-xs tracking-widest uppercase">آراء عميلاتنا</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal mt-1">تجارب حقيقية تسعدنا دائماً</h2>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-6">
-                <div class="bg-cream p-6 rounded-2xl border border-brand-100 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="text-amber-400 text-sm mb-3">★★★★★</div>
-                        <p class="text-gray-700 text-sm leading-relaxed">"الفستان تحفة فنية بجد! الألوان في الطبيعة أحلى بكتير من الصور، والرسمة غسلتها مرتين وثابتة وممتازة جداً. فخورة إن في براند مصري بالجودة دي."</p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-brand-200/60 flex items-center gap-3">
-                        <div class="w-8 h-8 rounded-full bg-brand-200 text-brand-800 font-bold flex items-center justify-center text-xs">س</div>
-                        <div>
-                            <p class="text-xs font-bold text-charcoal">سارة مجدي</p>
-                            <p class="text-[10px] text-gray-500">القاهرة - فستان الديك الملون</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-cream p-6 rounded-2xl border border-brand-100 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="text-amber-400 text-sm mb-3">★★★★★</div>
-                        <p class="text-gray-700 text-sm leading-relaxed">"العباية السلاسل مبهجة وشيك جداً في اللبس، كل الناس سألتني عليها في مناسبة عائلية. التوصيل كان سريع والمعاملة في منتهى الذوق والاحترافية."</p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-brand-200/60 flex items-center gap-3">
-                        <div class="w-8 h-8 rounded-full bg-brand-200 text-brand-800 font-bold flex items-center justify-center text-xs">م</div>
-                        <div>
-                            <p class="text-xs font-bold text-charcoal">مريم الشافعي</p>
-                            <p class="text-[10px] text-gray-500">الإسكندرية - عباية سلاسل فنية</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-cream p-6 rounded-2xl border border-brand-100 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="text-amber-400 text-sm mb-3">★★★★★</div>
-                        <p class="text-gray-700 text-sm leading-relaxed">"الإسكارف المطرز بالأحجار تحفة ومثالي كهدية مميزة. التطريز اليدوي متقن جداً والتغليف فخم وراقي. أكيد هطلب تاني وتالت من تسبيحة."</p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-brand-200/60 flex items-center gap-3">
-                        <div class="w-8 h-8 rounded-full bg-brand-200 text-brand-800 font-bold flex items-center justify-center text-xs">ن</div>
-                        <div>
-                            <p class="text-xs font-bold text-charcoal">نورهان فوزي</p>
-                            <p class="text-[10px] text-gray-500">المنصورة - إسكارف مطرز بالأحجار</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
+    <section id="faq" class="py-12 bg-white border-t border-brand-100"><div class="max-w-4xl mx-auto px-4"><h2 class="text-2xl font-extrabold mb-6">قبل ما تطلبي</h2><div class="space-y-3">
+    <details class="p-4 bg-cream rounded-xl"><summary class="font-bold cursor-pointer">إزاي أطلب من تسبيحة؟</summary><p class="mt-3 text-sm">اختاري القطعة والمقاس وأضيفيها للسلة. راجعي البيانات وأرسلي رسالة الطلب بنفسك على واتساب؛ هنأكد لكِ التوفر والتكلفة قبل التنفيذ.</p></details>
+    <details class="p-4 bg-cream rounded-xl"><summary class="font-bold cursor-pointer">هل المقاسات والألوان متاحة دائماً؟</summary><p class="mt-3 text-sm">المقاسات المعروضة للاختيار؛ اسألي الفريق عن التوفر الفعلي وتفاصيل اللون والخامة قبل التأكيد.</p></details>
+    <details class="p-4 bg-cream rounded-xl"><summary class="font-bold cursor-pointer">الشحن والاستبدال؟</summary><p class="mt-3 text-sm">اطلبي من فريق تسبيحة تأكيد تكلفة الشحن والمدة وشروط الاستبدال قبل إتمام الطلب.</p></details></div></div></section>
     <!-- ==================== CONTACT & ORDER INQUIRY ==================== -->
     <section id="contact" class="py-20 bg-cream">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -744,29 +693,31 @@
 
             <div class="bg-white rounded-3xl p-8 sm:p-10 border border-brand-100 shadow-xl">
                 <form @submit.prevent="submitContact()" class="space-y-5">
+                    <p class="text-sm text-gray-600">سيُفتح واتساب برسالتكِ لتراجعيها وترسليها بنفسكِ إلى تسبيحة.</p>
+                    <p x-show="contactError" x-text="contactError" role="alert" class="text-sm text-red-700"></p>
                     <div class="grid sm:grid-cols-2 gap-5">
                         <div>
                             <label class="block text-xs font-bold text-gray-700 mb-1.5">الاسم الكريم *</label>
-                            <input type="text" x-model="contactForm.name" required placeholder="مثال: ياسمين أحمد"
+                            <input type="text" x-model="contactForm.name" required maxlength="100" placeholder="مثال: ياسمين أحمد"
                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 mb-1.5">رقم الهاتف أو الواتساب *</label>
-                            <input type="tel" x-model="contactForm.phone" required placeholder="01xxxxxxxxx"
+                            <input type="tel" x-model="contactForm.phone" required maxlength="22" placeholder="01xxxxxxxxx"
                                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm transition-all text-left">
                         </div>
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold text-gray-700 mb-1.5">رسالتك أو تفاصيل الطلب *</label>
-                        <textarea x-model="contactForm.message" required rows="4" placeholder="اكتبي استفسارك، المقاس المطلوب، أو أي تفاصيل خاصة..."
+                        <textarea x-model="contactForm.message" required maxlength="1000" rows="4" placeholder="اكتبي استفسارك، المقاس المطلوب، أو أي تفاصيل خاصة..."
                                   class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm transition-all resize-none"></textarea>
                     </div>
 
                     <div class="flex flex-col sm:flex-row items-center gap-4 pt-2">
-                        <button type="submit" 
+                        <button type="submit"
                                 class="w-full sm:w-auto flex-1 bg-brand-500 hover:bg-brand-600 text-white font-bold py-3.5 px-8 rounded-xl shadow-md transition-all">
-                            إرسال الرسالة الآن ✨
+                            فتح واتساب لإرسال الاستفسار 💬
                         </button>
 
                         <a href="https://wa.me/201131304107" target="_blank"
@@ -774,6 +725,9 @@
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                             مراسلة فورية عبر واتساب
                         </a>
+                    </div>
+                    <div x-show="contactReady" class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-sm text-emerald-900" role="status">
+                        الرسالة جاهزة ولم تُرسل بعد. أرسليها من واتساب. إذا لم يفتح، <a :href="preparedContactLink" target="_blank" rel="noopener noreferrer" class="font-bold underline">افتحي الرسالة هنا</a>.
                     </div>
                 </form>
             </div>
@@ -784,7 +738,7 @@
     <footer class="bg-charcoal text-white pt-16 pb-12 border-t border-brand-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-gray-800">
-                
+
                 <div class="md:col-span-5">
                     <div class="flex items-center gap-3 mb-4">
                         <img src="logo.jpg" alt="تسبيحة" class="h-12 w-12 object-contain rounded-full border border-brand-400/40">
@@ -794,11 +748,11 @@
                         </div>
                     </div>
                     <p class="text-gray-400 text-sm leading-relaxed max-w-sm mb-6">
-                        براند أزياء هاند ميد مصري يجمع بين فن الرسم اليدوي والتطريز الفاخر. نصنع كل قطعة بشغف لتكون لوحتك الخاصة.
+                        تسبيحة براند أزياء مصري، يجمع بين القطع ذات الطابع الفني والتطريز والكروشيه والإكسسوارات.
                     </p>
                     <div class="flex items-center gap-3 text-xs text-brand-200 mb-4">
-                        <span class="bg-gray-800 px-3 py-1 rounded-full">🇪🇬 صنع بأيدي مصرية</span>
-                        <span class="bg-gray-800 px-3 py-1 rounded-full">✨ رسم يدوي ١٠٠٪</span>
+                        <span class="bg-gray-800 px-3 py-1 rounded-full">🇪🇬 براند مصري</span>
+                        <span class="bg-gray-800 px-3 py-1 rounded-full">✨ تفاصيل فنية</span>
                     </div>
                     <!-- Social Links -->
                     <div class="flex items-center gap-3">
@@ -831,11 +785,11 @@
                         </p>
                         <p class="flex items-center gap-2.5">
                             <span class="text-brand-400">📍</span>
-                            <span>جمهورية مصر العربية — شحن لكافة المحافظات</span>
+                            <span>جمهورية مصر العربية — اسألي عن الشحن لمحافظتك</span>
                         </p>
                         <p class="flex items-center gap-2.5">
                             <span class="text-brand-400">💵</span>
-                            <span>الدفع عند الاستلام بعد معاينة المنتج</span>
+                            <span>طريقة الدفع تُؤكد مع الفريق</span>
                         </p>
                     </div>
                 </div>
@@ -844,7 +798,7 @@
 
             <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
                 <p>© ٢٠٢٦ براند تسبيحة (Tasbeha). جميع الحقوق محفوظة.</p>
-                <p>صُنع بكل إتقان ومحبة في مصر ❤️</p>
+                <p>من مصر بمحبة ❤️</p>
             </div>
         </div>
     </footer>
@@ -856,11 +810,11 @@
          x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
          class="fixed inset-0 z-[60] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
          @click.self="productModal = false">
-        
+
         <div x-show="productModal" x-transition:enter="transition ease-out duration-300"
              x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
              class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative border border-brand-100 my-auto">
-            
+
             <button @click="productModal = false" class="absolute top-4 left-4 z-10 w-9 h-9 bg-white/90 hover:bg-white rounded-full flex items-center justify-center shadow-md text-charcoal transition-colors">
                 ✕
             </button>
@@ -881,13 +835,13 @@
                         <div>
                             <span class="text-xs text-brand-600 font-bold uppercase tracking-wider block mb-1">تسبيحة هاند ميد</span>
                             <h2 class="text-2xl font-extrabold text-charcoal mb-2" x-text="selectedProduct.name"></h2>
-                            
+
                             <div class="flex items-baseline gap-2 mb-4">
                                 <span class="text-3xl font-black text-brand-600" x-text="selectedProduct.price + ' ج.م'"></span>
-                                <span class="text-xs text-gray-400">شامل المعاينة والدفع عند الاستلام</span>
+                                <span class="text-xs text-gray-400">السعر قبل تأكيد الشحن</span>
                             </div>
 
-                            <p class="text-gray-600 text-sm leading-relaxed mb-6" x-text="selectedProduct.description"></p>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-3" x-text="selectedProduct.description"></p><p class="text-xs font-bold mb-3" x-text="availabilityText(selectedProduct)"></p><details class="text-xs mb-4 border rounded-xl p-3"><summary class="font-bold cursor-pointer">مساعدة في المقاس</summary><p class="mt-2">اختاري قطعة عندكِ مريحة، وافرديها على سطح مستوٍ.</p><ol class="list-decimal list-inside space-y-1 mt-2"><li>قيسي عرض الصدر بين الجانبين واضربيه في 2 لو محتاجة المحيط.</li><li>قيسي الوسط بنفس الطريقة، وطول القطعة من الكتف للحافة.</li><li>قارني القياسات مع فريق تسبيحة قبل تأكيد المقاس.</li></ol><p class="mt-2 text-brand-700 font-bold">ما بنفترضش جدول مقاسات واحد لكل الموديلات.</p></details>
 
                             <!-- Size Selector & Custom Tailoring Option -->
                             <div x-show="selectedProduct.sizes && selectedProduct.sizes.length > 0" class="mb-6">
@@ -898,21 +852,21 @@
                                         <span>✂️ طلب تفصيل بمقاسات خاصة</span>
                                     </button>
                                 </div>
-                                
-                                <div x-show="!isCustomSize" class="flex items-center gap-2">
+
+                                <div x-show="!isCustomSize" class="flex flex-wrap items-center gap-2">
                                     <template x-for="size in (selectedProduct.sizes || [])" :key="size">
                                         <button @click="selectedSize = size"
                                                 class="w-12 h-10 rounded-xl font-bold text-xs border transition-all flex items-center justify-center"
                                                 :class="selectedSize === size ? 'bg-brand-500 text-white border-brand-500 shadow-sm' : 'bg-white text-charcoal border-gray-200 hover:border-brand-300'"
-                                                x-text="size">
+                                                :aria-pressed="selectedSize === size" x-text="size">
                                         </button>
                                     </template>
                                 </div>
 
                                 <div x-show="isCustomSize" x-transition class="bg-brand-50/70 p-3 rounded-xl border border-brand-200 text-xs space-y-2 mt-2">
                                     <div class="flex items-center justify-between">
-                                        <span class="font-bold text-brand-800">تفصيل بمقاساتك الخاصة (بدون تكلفة إضافية)</span>
-                                        <button type="button" @click="isCustomSize = false; selectedSize = selectedProduct.sizes[0]" class="text-gray-400 hover:text-charcoal text-[10px]">الرجوع للمقاسات الجاهزة</button>
+                                        <span class="font-bold text-brand-800">تفصيل بمقاساتك الخاصة (يُؤكد السعر والإمكانية)</span>
+                                        <button type="button" @click="isCustomSize = false; selectedSize = selectedProduct.sizes.length === 1 ? selectedProduct.sizes[0] : ''" class="text-gray-400 hover:text-charcoal text-[10px]">الرجوع للمقاسات الجاهزة</button>
                                     </div>
                                     <div class="grid grid-cols-2 gap-2">
                                         <div>
@@ -937,7 +891,7 @@
                                 <div class="inline-flex items-center border border-gray-200 rounded-xl bg-warmgray/50 p-1">
                                     <button @click="if(modalQty > 1) modalQty--" class="w-8 h-8 rounded-lg bg-white flex items-center justify-center font-bold text-gray-600 hover:bg-brand-50 transition-colors">−</button>
                                     <span class="w-10 text-center font-bold text-sm text-charcoal" x-text="modalQty"></span>
-                                    <button @click="modalQty++" class="w-8 h-8 rounded-lg bg-white flex items-center justify-center font-bold text-gray-600 hover:bg-brand-50 transition-colors">+</button>
+                                    <button @click="if(modalQty<availableQty(selectedProduct))modalQty++" class="w-8 h-8 rounded-lg bg-white flex items-center justify-center font-bold text-gray-600 hover:bg-brand-50 transition-colors">+</button>
                                 </div>
                             </div>
                         </div>
@@ -945,7 +899,7 @@
                         <!-- Action Buttons -->
                         <div class="space-y-2.5 pt-4 border-t border-gray-100">
                             <!-- Add to Cart -->
-                            <button @click="addToCartFromModal()" 
+                            <button :disabled="!inStock(selectedProduct)" @click="addToCartFromModal()"
                                     class="w-full bg-brand-500 hover:bg-brand-600 text-white py-3.5 rounded-xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                                 إضافة لسلة المشتريات
@@ -953,13 +907,13 @@
 
                             <!-- Share & WhatsApp Direct -->
                         <div class="grid grid-cols-2 gap-2 mb-3">
-                            <button type="button" 
-                                    @click="navigator.clipboard.writeText(window.location.href); showToast('تم نسخ رابط المتجر بنجاح ✓')"
+                            <button type="button"
+                                    @click="copyProductLink()"
                                     class="bg-gray-100 hover:bg-gray-200 text-charcoal py-2.5 rounded-xl font-bold text-xs transition-colors flex items-center justify-center gap-1.5 border border-gray-200/60">
                                 <span>🔗</span>
                                 <span>نسخ الرابط</span>
                             </button>
-                            <a :href="'https://wa.me/?text=' + encodeURIComponent('شوفي القطعة الفنية دي من براند تسبيحة: ' + (selectedProduct ? selectedProduct.name : '') + ' - ' + (selectedProduct ? selectedProduct.price : '') + ' ج.م\n' + window.location.href)" 
+                            <a :href="'https://wa.me/?text=' + encodeURIComponent('شوفي القطعة الفنية دي من براند تسبيحة: ' + (selectedProduct ? selectedProduct.name : '') + ' - ' + (selectedProduct ? selectedProduct.price : '') + ' ج.م\n' + productLink)"
                                target="_blank"
                                class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 py-2.5 rounded-xl font-bold text-xs transition-colors flex items-center justify-center gap-1.5 border border-emerald-200/60">
                                 <span>💬</span>
@@ -971,16 +925,16 @@
                             <a :href="directWhatsAppLink" target="_blank"
                                class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-sm">
                                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                                طلب مباشر سريع عبر واتساب
+                                استفسار عن القطعة عبر واتساب
                             </a>
                         </div>
                     </div>
                 </div>
 
                 <!-- ==================== COMPLETE THE LOOK / RECOMMENDATIONS ==================== -->
-                <div x-show="modalRecommendations && modalRecommendations.length > 0" 
+                <div x-show="modalRecommendations && modalRecommendations.length > 0"
                      class="bg-brand-50/40 p-5 sm:p-7">
-                    
+
                     <div class="flex items-center justify-between mb-4">
                         <div>
                             <div class="flex items-center gap-2">
@@ -999,13 +953,13 @@
                         <template x-for="rec in modalRecommendations" :key="rec.id">
                             <div @click="openProduct(rec)"
                                  class="group bg-white rounded-2xl p-2.5 sm:p-3 border border-brand-100 hover:border-brand-300 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between cursor-pointer">
-                                
+
                                 <!-- Image Container -->
                                 <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-warmgray mb-2.5">
                                     <img :src="rec.image" :alt="rec.name" loading="lazy"
                                          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                          onerror="this.style.objectFit='contain'; this.style.background='#f5f0eb'">
-                                    
+
                                     <!-- Overlay hint -->
                                     <div class="absolute inset-0 bg-charcoal/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
                                         <span class="bg-white/95 text-charcoal font-bold text-[10px] px-2.5 py-1 rounded-full shadow-sm">
@@ -1057,13 +1011,13 @@
     <div x-show="cartOpen" x-transition:enter="transition ease-out duration-300"
          x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
          class="fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm" @click.self="cartOpen = false">
-        
+
         <div x-show="cartOpen" x-transition:enter="transition ease-out duration-300"
              x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0"
              x-transition:leave="transition ease-in duration-200"
              x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full"
              class="absolute top-0 left-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
-            
+
             <!-- Drawer Header -->
             <div class="flex items-center justify-between p-5 border-b border-gray-100">
                 <div class="flex items-center gap-2">
@@ -1074,7 +1028,7 @@
                     ✕
                 </button>
             </div>
-            
+
             <!-- Drawer Items Content -->
             <div class="flex-1 overflow-y-auto p-5">
                 <template x-if="cart.length === 0">
@@ -1084,7 +1038,7 @@
                         <p class="text-xs text-gray-400 mt-1">تصفحي تشكيلتنا وأضيفي القطع المفضلة لكِ</p>
                     </div>
                 </template>
-                
+
                 <div class="space-y-3.5">
                     <template x-for="(item, index) in cart" :key="item.id + (item.size || '')">
                         <div class="flex gap-3 bg-warmgray/40 rounded-2xl p-3 border border-brand-100/60 items-center">
@@ -1093,7 +1047,7 @@
                                 <h4 class="font-bold text-xs text-charcoal truncate" x-text="item.name"></h4>
                                 <span x-show="item.size" class="text-[10px] text-brand-600 bg-brand-50 px-2 py-0.5 rounded font-bold" x-text="'مقاس: ' + item.size"></span>
                                 <p class="text-brand-600 font-extrabold text-xs mt-1" x-text="item.price + ' ج.م'"></p>
-                                
+
                                 <div class="flex items-center justify-between mt-2">
                                     <div class="flex items-center gap-1.5 bg-white border border-gray-200 rounded-lg p-0.5">
                                         <button @click="updateQty(index, -1)" class="w-6 h-6 rounded flex items-center justify-center text-xs font-bold hover:bg-gray-100">−</button>
@@ -1112,7 +1066,7 @@
                 <!-- ==================== CART COMPLEMENTARY RECOMMENDATIONS ==================== -->
                 <div x-show="cart.length > 0 && cartRecommendations && cartRecommendations.length > 0"
                      class="mt-6 pt-5 border-t border-dashed border-brand-200">
-                    
+
                     <div class="flex items-center justify-between mb-3">
                         <div class="flex items-center gap-1.5">
                             <span class="text-brand-500 text-sm">✨</span>
@@ -1122,7 +1076,7 @@
                             اقتراحات مكملة
                         </span>
                     </div>
-                    
+
                     <p class="text-[11px] text-gray-500 mb-3 leading-relaxed">
                         قطع تتناسق بجمال مع محتويات سلتكِ، أضيفيها بنقرة واحدة:
                     </p>
@@ -1131,7 +1085,7 @@
                     <div class="space-y-2.5">
                         <template x-for="rec in cartRecommendations" :key="rec.id">
                             <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-brand-50/40 hover:bg-brand-50 border border-brand-100/80 transition-all duration-200">
-                                
+
                                 <!-- Thumbnail (clickable to inspect product) -->
                                 <div class="relative w-14 h-16 rounded-xl overflow-hidden bg-warmgray shrink-0 cursor-pointer"
                                      @click="cartOpen = false; openProduct(rec)">
@@ -1164,9 +1118,12 @@
 
                 </div>
             </div>
-            
+
             <!-- Drawer Footer Summary -->
             <div x-show="cart.length > 0" class="border-t border-gray-100 p-5 bg-warmgray/30 space-y-3">
+                <p x-show="cartRequiresConfirmation" class="text-xs font-bold text-amber-800 bg-amber-50 rounded-lg p-2">بعض القطع تحتاج تأكيد التوفر أو التفصيل مع تسبيحة؛ السلة ليست حجزًا للمخزون.</p>
+                <div x-show="cartPriceChanged" class="bg-amber-50 rounded-lg p-3 text-xs text-amber-900"><p>تغيّر سعر قطعة منذ إضافتها للسلة.</p><button type="button" @click="acceptCurrentPrices()" class="underline font-bold py-2">استخدمي الأسعار الحالية وراجعي الإجمالي</button></div>
+                <p x-show="cartNotice" x-text="cartNotice" role="status" class="text-xs font-bold text-brand-700"></p>
                 <div class="space-y-1.5 text-xs text-gray-600 pb-2 border-b border-gray-200/60">
                     <div class="flex justify-between">
                         <span>المجموع الفرعي:</span>
@@ -1174,16 +1131,16 @@
                     </div>
                     <div class="flex justify-between text-emerald-700 font-bold">
                         <span>🚚 رسوم التوصيل:</span>
-                        <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-[10px]">مجاني (عرض الافتتاح 🎉)</span>
+                        <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-[10px]">يُؤكد مع الطلب</span>
                     </div>
                 </div>
                 <div class="flex justify-between items-baseline">
-                    <span class="text-sm font-bold text-gray-600">إجمالي المشتريات:</span>
+                    <span class="text-sm font-bold text-gray-600">إجمالي القطع قبل الشحن:</span>
                     <span class="text-2xl font-black text-brand-600" x-text="cartTotal + ' ج.م'"></span>
                 </div>
-                <button @click="cartOpen = false; checkoutOpen = true" 
+                <button @click="startCheckout()" :disabled="checkoutBusy" :aria-busy="checkoutBusy"
                         class="w-full bg-brand-500 hover:bg-brand-600 text-white py-3.5 rounded-xl font-bold text-sm shadow-md transition-all">
-                    متابعة إتمام الطلب 🛍️
+                    <span x-text="checkoutBusy ? 'جاري التأكد من التوفر...' : 'متابعة إتمام الطلب 🛍️'"></span>
                 </button>
             </div>
         </div>
@@ -1194,12 +1151,12 @@
          x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
          class="fixed inset-0 z-[80] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
          @click.self="checkoutOpen = false">
-        
+
         <div x-show="checkoutOpen" x-transition:enter="transition ease-out duration-300"
              x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
              class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
-            
-            <template x-if="!orderComplete">
+
+            <template x-if="!orderReady">
                 <div>
                     <div class="flex items-center justify-between mb-5">
                         <h2 class="text-2xl font-extrabold text-charcoal">بيانات التوصيل والطلب</h2>
@@ -1224,11 +1181,11 @@
                                 <span class="font-bold text-charcoal" x-text="cartTotal + ' ج.م'"></span>
                             </div>
                             <div class="flex justify-between text-xs text-emerald-700 font-bold">
-                                <span>الشحن لكافة المحافظات:</span>
-                                <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-[10px]">مجاناً (عرض الافتتاح 🎉)</span>
+                                <span>الشحن حسب المحافظة:</span>
+                                <span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-[10px]">يُؤكد مع الطلب</span>
                             </div>
                             <div class="flex justify-between items-baseline font-bold pt-1.5 border-t border-dashed border-brand-200">
-                                <span class="text-sm text-charcoal">الإجمالي المطلوب سداده:</span>
+                                <span class="text-sm text-charcoal">إجمالي القطع قبل الشحن:</span>
                                 <span class="text-lg text-brand-600 font-black" x-text="cartTotal + ' ج.م'"></span>
                             </div>
                         </div>
@@ -1236,15 +1193,17 @@
 
                     <!-- Checkout Form -->
                     <form @submit.prevent="placeOrder()" class="space-y-4">
+                        <p class="text-sm text-gray-600">بياناتكِ ستُضاف إلى رسالة واتساب بعد الضغط على الزر. راجعي الرسالة وأرسليها لتأكيد الطلب مع فريق تسبيحة. لا يُسجَّل الطلب تلقائياً.</p>
+                        <p x-show="checkoutError" x-text="checkoutError" role="alert" class="text-sm text-red-700"></p><button type="button" x-show="checkoutError" @click="checkoutOpen=false;cartOpen=true" class="text-sm underline font-bold text-brand-700">العودة إلى السلة للمراجعة</button>
                         <div>
                             <label class="block text-xs font-bold text-gray-700 mb-1">الاسم بالكامل *</label>
-                            <input type="text" x-model="checkout.name" required placeholder="اسم المستلم"
+                            <input type="text" x-model="checkout.name" autocomplete="name" required maxlength="100" placeholder="اسم المستلم"
                                    class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm transition-all">
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold text-gray-700 mb-1">رقم الموبايل للتواصل *</label>
-                            <input type="tel" x-model="checkout.phone" required placeholder="01xxxxxxxxx"
+                            <input type="tel" x-model="checkout.phone" autocomplete="tel" inputmode="tel" required maxlength="22" placeholder="01xxxxxxxxx"
                                    class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm transition-all text-left">
                         </div>
 
@@ -1282,53 +1241,53 @@
 
                         <div>
                             <label class="block text-xs font-bold text-gray-700 mb-1">العنوان بالتفصيل *</label>
-                            <input type="text" x-model="checkout.address" required placeholder="المنطقة - الشارع - رقم العقار - الشقة"
+                            <input type="text" x-model="checkout.address" autocomplete="street-address" required maxlength="250" placeholder="المنطقة - الشارع - رقم العقار - الشقة"
                                    class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm transition-all">
                         </div>
 
                         <div>
                             <label class="block text-xs font-bold text-gray-700 mb-1">ملاحظات إضافية (اختياري)</label>
-                            <input type="text" x-model="checkout.notes" placeholder="مواعيد التوصيل المفضلة أو تفاصيل المقاس"
+                            <input type="text" x-model="checkout.notes" maxlength="300" placeholder="مواعيد التوصيل المفضلة أو تفاصيل المقاس"
                                    class="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-100 outline-none text-sm transition-all">
                         </div>
 
                         <div class="bg-emerald-50 rounded-xl p-3.5 flex items-center gap-3 border border-emerald-200 text-emerald-800">
                             <span class="text-xl">💵</span>
                             <div class="text-xs">
-                                <p class="font-bold">الدفع عند الاستلام كاش</p>
-                                <p class="text-emerald-600">يمكنك معاينة القطعة قبل الاستلام وسداد القيمة للمندوب</p>
+                                <p class="font-bold">طريقة الدفع بالتنسيق مع الفريق</p>
+                                <p class="text-emerald-600">يؤكد فريق تسبيحة طريقة الدفع وموعد الاستلام قبل إرسال الطلب.</p>
                             </div>
                         </div>
 
-                        <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white py-3.5 rounded-xl font-bold text-sm shadow-md transition-all mt-4">
-                            تأكيد الطلب الآن 📦
+                        <button type="submit" :disabled="checkoutBusy" :aria-busy="checkoutBusy" class="w-full bg-brand-500 hover:bg-brand-600 text-white py-3.5 rounded-xl font-bold text-sm shadow-md transition-all mt-4">
+                            <span x-text="checkoutBusy ? 'جاري مراجعة الأسعار...' : 'فتح واتساب لإرسال الطلب 💬'"></span>
                         </button>
                     </form>
                 </div>
             </template>
 
-            <!-- Order Success Confirmation -->
-            <template x-if="orderComplete">
+            <!-- WhatsApp message ready: no order is confirmed until customer sends it -->
+            <template x-if="orderReady">
                 <div class="text-center py-6">
                     <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl font-bold">
                         ✓
                     </div>
-                    <h2 class="text-2xl font-extrabold text-charcoal mb-1">تم تسجيل طلبك بنجاح! 🎉</h2>
-                    <p class="text-xs text-gray-500 mb-4">كود الطلب: <strong class="text-brand-600 font-mono text-sm" x-text="orderNumber"></strong></p>
-                    
+                    <h2 class="text-2xl font-extrabold text-charcoal mb-1">رسالة طلبكِ جاهزة على واتساب</h2>
+                    <p class="text-xs text-gray-500 mb-4" role="status">الطلب لم يُرسل بعد من الموقع.</p>
+
                     <p class="text-sm text-gray-600 max-w-sm mx-auto mb-6 leading-relaxed">
-                        شكراً لثقتك في <strong class="text-charcoal font-bold">تسبيحة</strong>! سيقوم فريقنا بالتواصل معكِ هاتفياً لتأكيد المقاسات وموعد الشحن.
+                        راجعي رسالة واتساب واضغطي إرسال بنفسكِ. سيؤكد فريق <strong class="text-charcoal font-bold">تسبيحة</strong> المقاسات والتوفر وموعد التوصيل بعد استلام الرسالة.
                     </p>
 
-                    <a :href="whatsappOrderLink" target="_blank"
+                    <a :href="preparedOrderLink" target="_blank" rel="noopener noreferrer"
                        class="inline-flex items-center justify-center gap-2 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-md transition-all text-sm mb-3">
-                        <span>إرسال تفاصيل الطلب عبر واتساب للتأكيد الفوري</span>
+                        <span>لو واتساب لم يفتح، افتحي الرسالة هنا</span>
                         <span>💬</span>
                     </a>
 
-                    <button @click="checkoutOpen = false; orderComplete = false; cart = []; saveCart()"
+                    <button @click="orderReady = false; checkoutOpen = false; cartOpen = true"
                             class="text-xs text-gray-500 hover:text-charcoal transition-colors">
-                        العودة للمتجر الرئيسي
+                        العودة للسلة (القطع ما زالت محفوظة)
                     </button>
                 </div>
             </template>
@@ -1346,8 +1305,8 @@
     </div>
 
     <!-- ==================== SCROLL TO TOP BUTTON ==================== -->
-    <button x-show="scrolled && !productModal && !cartOpen" 
-            x-transition 
+    <button x-show="scrolled && !productModal && !cartOpen"
+            x-transition
             @click="window.scrollTo({top: 0, behavior: 'smooth'})"
             class="fixed bottom-24 right-6 z-40 w-11 h-11 bg-white/95 hover:bg-white text-charcoal rounded-full flex items-center justify-center shadow-lg border border-brand-200 transition-all hover:scale-110 backdrop-blur-sm"
             title="العودة للأعلى">
@@ -1364,6 +1323,9 @@
     </a>
 
     <!-- ==================== JAVASCRIPT STATE ENGINE ==================== -->
+    <div class="mobile-shop-nav" x-show="!cartOpen&&!productModal&&!checkoutOpen">
+      <a href="#products" aria-label="تصفح التشكيلة">التشكيلة</a><a href="https://wa.me/201131304107" target="_blank" rel="noopener noreferrer">واتساب</a><button @click="resetFilters();favoritesOnly=true;document.getElementById('products').scrollIntoView()">♡ المفضلة</button><button @click="cartOpen=true">السلة <span x-text="cartCount"></span></button>
+    </div>
     <script>
     function store() {
         // ==================== RECOMMENDATION ENGINE CONSTANTS ====================
@@ -1382,591 +1344,85 @@
             cartOpen: false,
             checkoutOpen: false,
             productModal: false,
-            orderComplete: false,
+            orderReady: false,
+            checkoutError: '',
+            contactError: '',
+            contactReady: false,
+            preparedOrderLink: '',
+            preparedContactLink: '',
             selectedProduct: null,
             selectedSize: '',
             isCustomSize: false,
             customMeasurements: { height: '', chest: '', notes: '' },
             modalQty: 1,
-            activeCategory: 'all',
+            activeCategory: 'all', activeCollection:'',
+            recentIds:(()=>{try{const a=JSON.parse(localStorage.getItem('tasbeha_recent')||'[]');return Array.isArray(a)?a.filter(Number.isInteger).slice(0,8):[]}catch{return []}})(),
             searchQuery: '',
-            orderNumber: '',
+            sortOrder: 'featured', sizeFilter: '', maxPrice:'', stockFilter:'', favoritesOnly: false,
+            saved: (() => {try {const a=JSON.parse(localStorage.getItem('tasbeha_saved')||'[]');return Array.isArray(a)?a:[]}catch{return []}})(),
+            cartNotice: '', checkoutBusy:false,
             toast: { show: false, message: '' },
             contactForm: { name: '', phone: '', message: '' },
             checkout: { name: '', phone: '', city: '', address: '', notes: '' },
             displayLimit: 12,
             cart: (() => {
                 try {
-                    return JSON.parse(localStorage.getItem('tasbeha_cart') || '[]');
+                    const arr=JSON.parse(localStorage.getItem('tasbeha_cart')||'[]');return Array.isArray(arr)?arr.filter(i=>i&&Number.isInteger(i.id)&&Number.isInteger(i.qty)&&i.qty>0&&i.qty<=99&&Number.isFinite(i.price)&&typeof i.name==='string'):[];
                 } catch(e) {
                     return [];
                 }
             })(),
-            
+
             // Hand-curated Catalog of Tasbeha Handmade Products (40 Verified Unique Pieces)
-            products: [
-                {
-                                "id": 1,
-                                "name": "سالوبيت شروال الديك الفلكلوري الملون",
-                                "category": "dresses",
-                                "category_ar": "فساتين مرسومة",
-                                "price": 950,
-                                "image": "products/product-57.jpg",
-                                "badge": "أيقونة تسبيحة",
-                                "isHandmade": true,
-                                "description": "سالوبيت شروال فضفاض بلون أزرق رمادي بأكمام طويلة وحزام وسط وياقة ببتلات ملونة، يزدان برسمة يدوية دقيقة لديك شعبي فلكلوري بألوان مبهجة وزر خشبي مميز.",
-                                "sizes": [
-                                                "S",
-                                                "M",
-                                                "L",
-                                                "XL"
-                                ]
-                },
-                {
-                                "id": 2,
-                                "name": "طقم بيوت النوبة السماوي - سديري وبنطلون",
-                                "category": "dresses",
-                                "category_ar": "فساتين مرسومة",
-                                "price": 1180,
-                                "image": "products/product-03.jpg",
-                                "badge": "الأكثر مبيعاً",
-                                "isHandmade": true,
-                                "description": "طقم قطعتين أنيق باللون الأزرق السماوي يضم سديري بأزرار وقصة عصرية مع بنطلون شروال مريح، مرسوم يدوياً ببيوت وقباب النوبة التراثية بألوان زاهية نابضة بالحياة.",
-                                "sizes": [
-                                                "S",
-                                                "M",
-                                                "L",
-                                                "XL"
-                                ]
-                },
-                {
-                                "id": 3,
-                                "name": "فستان لبني طويل مطرز بالطيور والزهور",
-                                "category": "dresses",
-                                "category_ar": "فساتين مرسومة",
-                                "price": 1120,
-                                "image": "products/tasbeha-prod-02.jpg",
-                                "badge": "تطريز يدوي",
-                                "isHandmade": true,
-                                "description": "فستان ماكسي ناعم بلون لبني هادئ بقصة صدر مزمومة وأكمام منفوخة بأساور، مزين بتطريز يدوي متقن يصور طيوراً رشيقة وفروع زهور ملونة تضفي أنوثة راقية.",
-                                "sizes": [
-                                                "S",
-                                                "M",
-                                                "L",
-                                                "XL"
-                                ]
-                },
-                {
-                                "id": 4,
-                                "name": "فستان كتان بيج بياقة شال وزهرة مرسومة",
-                                "category": "dresses",
-                                "category_ar": "فساتين مرسومة",
-                                "price": 890,
-                                "image": "products/tasbeha-prod-03.jpg",
-                                "badge": "كتان طبيعي",
-                                "isHandmade": true,
-                                "description": "فستان انسيابي مصنوع من الكتان الطبيعي الفاخر باللون البيج النيود، بياقة شال مريحة وثنيات أمامية، متوج برسم يدوي دافئ لزهرة الأوركيد البرتقالية على الكتف الأيسر.",
-                                "sizes": [
-                                                "S",
-                                                "M",
-                                                "L",
-                                                "XL"
-                                ]
-                },
-                {
-                                "id": 5,
-                                "name": "فستان أسود مرسوم براقص التنورة والخط العربي",
-                                "category": "dresses",
-                                "category_ar": "فساتين مرسومة",
-                                "price": 1050,
-                                "image": "products/product-31.jpg",
-                                "badge": "تراث مصري",
-                                "isHandmade": true,
-                                "description": "فستان أسود مستوحى من المولد والتراث المصري الصوفي، مرسوم يدوياً بحرفية عالية بحركة راقص التنورة الملتف مع أبيات شعرية بالخط العربي الأصيل.",
-                                "sizes": [
-                                                "S",
-                                                "M",
-                                                "L",
-                                                "XL"
-                                ]
-                },
-                {
-                                "id": 6,
-                                "name": "طقم بوهيمي بتدرج ألوان غروب الشمس مع شال",
-                                "category": "dresses",
-                                "category_ar": "فساتين مرسومة",
-                                "price": 1250,
-                                "image": "products/product-35.jpg",
-                                "badge": "جديد",
-                                "isHandmade": true,
-                                "description": "إطلالة ساحرة ثلاثية القطع بتدرج ألوان الأومبري المستوحاة من الغروب بين البرتقالي والوردي والبنفسجي، مع بنطلون واسع وشال مكمل للإطلالة.",
-                                "sizes": [
-                                                "M",
-                                                "L",
-                                                "XL"
-                                ]
-                },
-                {
-                                "id": 7,
-                                "name": "تونيك بنفسجي واسع بوردات كروشيه بارزة",
-                                "category": "dresses",
-                                "category_ar": "فساتين مرسومة",
-                                "price": 780,
-                                "image": "products/tasbeha-prod-01.jpg",
-                                "badge": "كروشيه يدوي",
-                                "isHandmade": true,
-                                "description": "تونيك قطني مريح بقصة درابيه غير متماثلة باللون البنفسجي الملوكي الداكن، مطعم بوحدات ورود وأوراق شجر كروشيه ثلاثية الأبعاد مشغولة يدوياً بالأصفر والرمادي.",
-                                "sizes": [
-                                                "One Size (فضفاض)"
-                                ]
-                },
-                {
-                                "id": 8,
-                                "name": "فستان شروال رمادي مرسوم بالحصان الشعبي",
-                                "category": "dresses",
-                                "category_ar": "فساتين مرسومة",
-                                "price": 920,
-                                "image": "products/product-15.jpg",
-                                "badge": "فلكلور",
-                                "sizes": [
-                                                "S",
-                                                "M",
-                                                "L",
-                                                "XL"
-                                ],
-                                "isHandmade": true,
-                                "description": "فستان بستايل الشروال الفضفاض المريح بلون رمادي مزرق، يزينه رسم يدوي ملهم لحصان المولد الشعبي المزخرف بمثلثات هندسية نوبية ملونة."
-                },
-                {
-                                "id": 9,
-                                "name": "فيست صيفي طويل بنقوش داشيكي وتطريز أفريقي",
-                                "category": "dresses",
-                                "category_ar": "فساتين مرسومة",
-                                "price": 850,
-                                "image": "products/product-55.jpg",
-                                "badge": "ألوان حيوية",
-                                "isHandmade": true,
-                                "description": "فيست صيفي طويل بدون أكمام بفتحة أمامية، مصنوع من قماش بطبعات شمعية أفريقية زاهية تمزج الأزرق التركواز مع الأخضر الزيتوني والأصفر.",
-                                "sizes": [
-                                                "M",
-                                                "L",
-                                                "XL"
-                                ]
-                },
-                {
-                                "id": 10,
-                                "name": "طقم كروشيه مربعات ملونة مع كاب أسود",
-                                "category": "dresses",
-                                "category_ar": "فساتين مرسومة",
-                                "price": 1350,
-                                "image": "products/product-01.jpg",
-                                "badge": "قطعة فنية",
-                                "isHandmade": true,
-                                "description": "تحفة فنية يدوية تجمع فستاناً طويلاً منسوجاً بمربعات الجراني الكروشيه متعددة الألوان داخل شبكة سوداء متقنة، مع معطف أسود مفتوح يكمل الطابع العصري.",
-                                "sizes": [
-                                                "M",
-                                                "L",
-                                                "XL"
-                                ]
-                },
-                {
-                                "id": 11,
-                                "name": "فستان عباية بصدرية كروشيه عنابي وشراشيب",
-                                "category": "abayas",
-                                "category_ar": "عبايات فنية",
-                                "price": 1280,
-                                "image": "products/product-17.jpg",
-                                "badge": "أكثر طلباً",
-                                "isHandmade": true,
-                                "description": "تصميم دراماتيكي أنيق يجمع سواد القماش الفاخر مع صدرية كروشيه يدوي مفرغة باللون النبيتي الملكي، مع شراشيب منسدلة تتحرك بخفة مع كل خطوة.",
-                                "sizes": [
-                                                "S",
-                                                "M",
-                                                "L",
-                                                "XL"
-                                ]
-                },
-                {
-                                "id": 12,
-                                "name": "عباية روب كيمونو بتطريزات فضية تراثية وحزام",
-                                "category": "abayas",
-                                "category_ar": "عبايات فنية",
-                                "price": 1450,
-                                "image": "products/product-22.jpg",
-                                "badge": "فاخر",
-                                "isHandmade": true,
-                                "description": "عباية روب بقصة كيمونو واسعة من الكريب الأسود الملكي، محلاة بشريط تطريز يدوي هندسي فضي على طول الياقة والأكمام مع حزام عريض مطرز للمناسبات الفخمة.",
-                                "sizes": [
-                                                "One Size (فضفاض)"
-                                ]
-                },
-                {
-                                "id": 13,
-                                "name": "عباية سوداء بأكمام ورد كروشيه ملونة بارزة",
-                                "category": "abayas",
-                                "category_ar": "عبايات فنية",
-                                "price": 1190,
-                                "image": "products/product-10.jpg",
-                                "badge": "شغل يدوي",
-                                "isHandmade": true,
-                                "description": "عباية سوداء واسعة كلاسيكية تكتسب بهجة خاصة من ورود الكروشيه الملونة ثلاثية الأبعاد الموزعة على الأكمام والصدر لتعبر عن أناقة الهاند ميد المميزة.",
-                                "sizes": [
-                                                "M",
-                                                "L",
-                                                "XL"
-                                ]
-                },
-                {
-                                "id": 14,
-                                "name": "قفطان عصري بنقوش عربية وأطراف سوداء وحزام",
-                                "category": "abayas",
-                                "category_ar": "عبايات فنية",
-                                "price": 1100,
-                                "image": "products/product-29.jpg",
-                                "badge": "أناقة يومية",
-                                "isHandmade": true,
-                                "description": "قفطان فضفاض انسيابي من قماش بنقوش وحروف عربية مونوكروم، مزين بأشرطة ساتان سوداء على الياقة وحزام خصر متناسق يمنحك مظهراً راقياً ومريحاً.",
-                                "sizes": [
-                                                "One Size (فضفاض)"
-                                ]
-                },
-                {
-                                "id": 15,
-                                "name": "عباية كارديجان أوف وايت بطبقات درابيه كشكش",
-                                "category": "abayas",
-                                "category_ar": "عبايات فنية",
-                                "price": 1150,
-                                "image": "products/product-30.jpg",
-                                "badge": "ناعم وانسيابي",
-                                "isHandmade": true,
-                                "description": "عباية خفيفة باللون السكري الهادئ (أوف وايت) بقصة مفتوحة وطبقات درابيه كشكش ناعمة على الجانبين، تناسب إطلالات الصباح والخروجات الراقية.",
-                                "sizes": [
-                                                "One Size (فضفاض)"
-                                ]
-                },
-                {
-                                "id": 16,
-                                "name": "عباية بونشو سوداء مرسومة بكف فاطمة البوهيمي",
-                                "category": "abayas",
-                                "category_ar": "عبايات فنية",
-                                "price": 1080,
-                                "image": "products/product-38.jpg",
-                                "badge": "رسم يدوي",
-                                "isHandmade": true,
-                                "description": "عباية بونشو فضفاضة من الكريب الأسود مزينة برسمة يدوية دقيقة لكف فاطمة التراثي بألوان الأزرق السماوي والأصفر وعين الحماية البوهيمية.",
-                                "sizes": [
-                                                "One Size (فضفاض)"
-                                ]
-                },
-                {
-                                "id": 17,
-                                "name": "قفطان أسود بشجرة طيور الجنة الملونة وشراشيب",
-                                "category": "abayas",
-                                "category_ar": "عبايات فنية",
-                                "price": 1220,
-                                "image": "products/product-60.jpeg",
-                                "badge": "أبليك وهاند ميد",
-                                "isHandmade": true,
-                                "description": "قفطان أسود فلكلوري واسع مزود بشراشيب جانبية أنيقة، يزدان بلوحة أبليك ورسم يدوي متقن لشجرة فروعها تحمل طيوراً ملونة بديعة وعش عصافير ناعم.",
-                                "sizes": [
-                                                "One Size (فضفاض)"
-                                ]
-                },
-                {
-                                "id": 18,
-                                "name": "كاب أسود بتطريز فلاحي تقليدي وشراشيب حمراء",
-                                "category": "abayas",
-                                "category_ar": "عبايات فنية",
-                                "price": 980,
-                                "image": "products/product-61.jpeg",
-                                "badge": "تطريز إكس",
-                                "isHandmade": true,
-                                "description": "كاب وبونشو تراثي أسود يتوسطه شريط غني بتطريز الغرزة الفلاحية المتقاطعة (Cross-Stitch) بألوان الأحمر والأزرق والأخضر مع شراشيب كروشيه حمراء.",
-                                "sizes": [
-                                                "One Size (فضفاض)"
-                                ]
-                },
-                {
-                                "id": 19,
-                                "name": "شال كشمير ناعم مطرز بفراشات موف وكريستال",
-                                "category": "scarves",
-                                "category_ar": "إسكارفات مطرزة",
-                                "price": 460,
-                                "image": "products/product-56.jpg",
-                                "badge": "الأكثر طلباً",
-                                "isHandmade": true,
-                                "description": "شال كشمير ناعم باللون البيج النيود، مزين بتطريز يدوي ناعم لثلاث فراشات بنفسجية مرصعة بحبات الكريستال البراق وشراشيب أنيقة على الأطراف.",
-                                "sizes": []
-                },
-                {
-                                "id": 20,
-                                "name": "طقم كوفية طويلة وآيس كاب رمادي بزهور كروشيه",
-                                "category": "scarves",
-                                "category_ar": "إسكارفات مطرزة",
-                                "price": 520,
-                                "image": "products/product-53.jpg",
-                                "badge": "طقم شتوي",
-                                "isHandmade": true,
-                                "description": "طقم شتوي دافئ باللون الرمادي الفحمي مصنوع من خيوط صوف معالجة، يضم كوفية طويلة مضلعة وقبعة آيس كاب مرصعة بزهور كروشيه مجسمة بألوان اللافندر والأخضر.",
-                                "sizes": []
-                },
-                {
-                                "id": 21,
-                                "name": "قفازات كروشيه وردي ناعمة بغرزة البف المجسمة",
-                                "category": "scarves",
-                                "category_ar": "إسكارفات مطرزة",
-                                "price": 240,
-                                "image": "products/product-40.jpg",
-                                "badge": "شغل يدوي",
-                                "isHandmade": true,
-                                "description": "قفازات بدون أصابع باللون الوردي الباستيل، مشغولة يدوياً بغرزة البف المجسمة فائقة النعومة لتمنح يديك الدفء والحرية الكاملة في الاستخدام.",
-                                "sizes": []
-                },
-                {
-                                "id": 22,
-                                "name": "قفازات صوفية كروشيه بمربعات الجراني الملونة",
-                                "category": "scarves",
-                                "category_ar": "إسكارفات مطرزة",
-                                "price": 260,
-                                "image": "products/product-45.jpg",
-                                "badge": "صوف دافئ",
-                                "isHandmade": true,
-                                "description": "قفازات بدون أصابع من الصوف البنفسجي المضلع، يتوسط ظهر اليد مربع جراني كروشيه كلاسيكي بألوان الباستيل المبهجة.",
-                                "sizes": []
-                },
-                {
-                                "id": 23,
-                                "name": "قفازات شتوية بنفسجية بزهرة كروشيه مجسمة بارزة",
-                                "category": "scarves",
-                                "category_ar": "إسكارفات مطرزة",
-                                "price": 250,
-                                "image": "products/product-52.jpg",
-                                "badge": "دفء وأناقة",
-                                "isHandmade": true,
-                                "description": "قفازات بدون أصابع تجمع اللون البنفسجي مع شريط أوف وايت مشكول بزهرة كروشيه موف بارزة وتطريز أوراق شجر برتقالية دافئة.",
-                                "sizes": []
-                },
-                {
-                                "id": 24,
-                                "name": "أساور معصم تريكو دافئة بألوان علم فلسطين",
-                                "category": "scarves",
-                                "category_ar": "إسكارفات مطرزة",
-                                "price": 160,
-                                "image": "products/product-42.jpg",
-                                "badge": "رمزية وطنية",
-                                "isHandmade": true,
-                                "description": "زوج أساور معصم دافئة محبوكة بتريكو متقن يجسد ألوان علم فلسطين الحبيبة (الأحمر، الأخضر، الأبيض، والأسود) بغرز بارزة ومرنة.",
-                                "sizes": []
-                },
-                {
-                                "id": 25,
-                                "name": "شنطة كروس أوف وايت بنقشة المروحة وقفل فضي",
-                                "category": "accessories",
-                                "category_ar": "إكسسوارات وحقائب",
-                                "price": 480,
-                                "image": "products/product-04.jpg",
-                                "badge": "حقائب سواريه",
-                                "isHandmade": true,
-                                "description": "حقيبة كروس هاند ميد فاخرة باللون السكري منسوجة يدوياً بغرزة المروحة البارزة، مزودة بقفل ضغط معدني فضي وسلسلة كروس أنيقة للمناسبات وسهرات المساء.",
-                                "sizes": []
-                },
-                {
-                                "id": 26,
-                                "name": "شنطة كروس سوداء مبطنة بمربعات منسوجة وقفل ذهبي",
-                                "category": "accessories",
-                                "category_ar": "إكسسوارات وحقائب",
-                                "price": 490,
-                                "image": "products/product-13.jpg",
-                                "badge": "كلاسيك فاخر",
-                                "isHandmade": true,
-                                "description": "حقيبة سهرة كروس باللون الأسود الملكي بنسيج مربعات بارزة متقنة، تزدان بقفل ضغط ذهبي لامع وسلسلة معدنية متينة تناسب كافة أزيائك.",
-                                "sizes": []
-                },
-                {
-                                "id": 27,
-                                "name": "حقيبة توت باج كحلي بتطريز القطة وفروع الورد",
-                                "category": "accessories",
-                                "category_ar": "إكسسوارات وحقائب",
-                                "price": 310,
-                                "image": "products/product-09.jpg",
-                                "badge": "تطريز يدوي",
-                                "isHandmade": true,
-                                "description": "حقيبة كتف توت باج عملية من قماش الكانفاس الكحلي المتين، مطرزة يدوياً برسمة خيطية رقيقة لقطة مسترخية يحيط بها فرع من أزهار الربيع الملونة.",
-                                "sizes": []
-                },
-                {
-                                "id": 28,
-                                "name": "حقيبة توت باج كانفاس طبيعي بطوق الزهور المطرز",
-                                "category": "accessories",
-                                "category_ar": "إكسسوارات وحقائب",
-                                "price": 320,
-                                "image": "products/product-12.jpg",
-                                "badge": "كانفاس طبيعي",
-                                "isHandmade": true,
-                                "description": "حقيبة كانفاس بلون القطن الطبيعي مزينة بتطريز يدوي متقن بشرائط الستان يصور إكليلاً دائرياً من ورود الروز والزهور الملونة بلمسة أنثوية هادئة.",
-                                "sizes": []
-                },
-                {
-                                "id": 29,
-                                "name": "حقيبة كروشيه يدوي عين الحسود خضراء بشراشيب",
-                                "category": "accessories",
-                                "category_ar": "إكسسوارات وحقائب",
-                                "price": 360,
-                                "image": "products/product-11.jpg",
-                                "badge": "بوهيمي",
-                                "isHandmade": true,
-                                "description": "حقيبة كتف دائرية مشغولة يدوياً بالكروشيه على شكل عين الحسود الواقية باللون الزيتوني والأبيض والأسود مع شراشيب سفلية طويلة باللون الأخضر الليموني.",
-                                "sizes": []
-                },
-                {
-                                "id": 30,
-                                "name": "حقيبة كروشيه يدوي عين الحسود زرقاء بشراشيب تركواز",
-                                "category": "accessories",
-                                "category_ar": "إكسسوارات وحقائب",
-                                "price": 360,
-                                "image": "products/product-25.jpg",
-                                "badge": "بوهيمي",
-                                "isHandmade": true,
-                                "description": "حقيبة كروشيه بوهيمية بتصميم عين الحماية التراثية بدرجات الأزرق الملكي والبيج والأبيض، تنتهي بشراشيب كثيفة باللون التركواز المتدلي.",
-                                "sizes": []
-                },
-                {
-                                "id": 31,
-                                "name": "شنطة سيرما تراثية بيد خيزران بامبو وشراشيب",
-                                "category": "accessories",
-                                "category_ar": "إكسسوارات وحقائب",
-                                "price": 550,
-                                "image": "products/product-59.jpeg",
-                                "badge": "بامبو طبيعي",
-                                "isHandmade": true,
-                                "description": "حقيبة يد تراثية راقية مصنوعة من قماش الجوبلان والسيرما الهندسي المذهب، بمقبض يد مقوس من خشب البامبو الطبيعي وشريط ترتر وشراشيب بيضاء.",
-                                "sizes": []
-                },
-                {
-                                "id": 32,
-                                "name": "طقم فيست وشنطة كروشيه بمربعات الجراني الباستيل",
-                                "category": "accessories",
-                                "category_ar": "إكسسوارات وحقائب",
-                                "price": 720,
-                                "image": "products/product-58.jpeg",
-                                "badge": "طقم متطابق",
-                                "isHandmade": true,
-                                "description": "طقم متكامل مميز يضم فيست كروشيه صيفي بدون أكمام وشنطة يد متناسقة، مشغولين بمربعات الجراني الكلاسيكية بألوان الباستيل مع إطار زيتي داكن.",
-                                "sizes": []
-                },
-                {
-                                "id": 33,
-                                "name": "عقد وجردان خرز نول يدوي طويل بعيون النمر",
-                                "category": "accessories",
-                                "category_ar": "إكسسوارات وحقائب",
-                                "price": 380,
-                                "image": "products/product-46.jpg",
-                                "badge": "خرز نول",
-                                "isHandmade": true,
-                                "description": "عقد جردان طويل منسوج حبة بحبة على النول اليدوي من خرز الكريستال الدقيق، يصور ببراعة لافتة وجه النمر بنظراته القوية وشراشيب خرزية منسدلة.",
-                                "sizes": []
-                },
-                {
-                                "id": 34,
-                                "name": "عقد خرز ملكي أزرق متدلي بزخارف التوليب",
-                                "category": "accessories",
-                                "category_ar": "إكسسوارات وحقائب",
-                                "price": 390,
-                                "image": "products/product-47.jpg",
-                                "badge": "أناقة ملكية",
-                                "isHandmade": true,
-                                "description": "عقد جردان فاخر باللون الأزرق الكوبالت الملكي مع خطوط بيضاء، يضم لوحتين متطابقتين لزهور التوليب مع شلال من خيوط الخرز المتدرجة على الصدر.",
-                                "sizes": []
-                },
-                {
-                                "id": 35,
-                                "name": "عقد وجردان خرز يدوي بغزال الشتاء الأحمر",
-                                "category": "accessories",
-                                "category_ar": "إكسسوارات وحقائب",
-                                "price": 370,
-                                "image": "products/product-51.jpg",
-                                "badge": "شغل يدوي",
-                                "isHandmade": true,
-                                "description": "عقد جردان تراثي مشغول يدوياً بالخرز الدقيق بتصميم غزال الشتاء القرمزي فوق أرضية بيضاء ورمادية ثلجية مع شراشيب خرز كريستال في النهاية.",
-                                "sizes": []
-                },
-                {
-                                "id": 36,
-                                "name": "عقد خرز يدوي بعين الحسود وريشة بوهيمية",
-                                "category": "accessories",
-                                "category_ar": "إكسسوارات وحقائب",
-                                "price": 340,
-                                "image": "products/product-49.jpg",
-                                "badge": "خرز بوهيمي",
-                                "isHandmade": true,
-                                "description": "قلادة نول يدوية بألوان الخوخ الهادئة والأسود، مزينة برسمة عين الحسود الزرقاء وريشة طائر ملونة ودوائر حلزونية تضفي طابعاً بوهيمياً متفرداً.",
-                                "sizes": []
-                },
-                {
-                                "id": 37,
-                                "name": "عقد خرز هندسي ملون بألوان الطيف وشرائط متدلية",
-                                "category": "accessories",
-                                "category_ar": "إكسسوارات وحقائب",
-                                "price": 330,
-                                "image": "products/product-50.jpg",
-                                "badge": "ألوان الطيف",
-                                "isHandmade": true,
-                                "description": "عقد صدرية خرز هاند ميد عريض يرتكز على معين هندسي بألوان قوس قزح مع شرائط خرز طولية متعددة الألوان تتدلى بانسيابية فوق القمصان والعبايات.",
-                                "sizes": []
-                },
-                {
-                                "id": 38,
-                                "name": "إكسسوار عنق سلاسل فضية انسيابي متعدد الطبقات",
-                                "category": "accessories",
-                                "category_ar": "إكسسوارات وحقائب",
-                                "price": 290,
-                                "image": "products/product-06.jpg",
-                                "badge": "تصميم حصري",
-                                "isHandmade": true,
-                                "description": "قلادة سلاسل معدنية فضية متعددة الطبقات مصممة لتزين العبايات والبلوزات السادة وتمنحك هيبة وإشراقة عصرية جذابة في سهراتك ومناسباتك.",
-                                "sizes": []
-                },
-                {
-                                "id": 39,
-                                "name": "كولة وعقد كروشيه هلالي بزهور ملونة مجسمة",
-                                "category": "accessories",
-                                "category_ar": "إكسسوارات وحقائب",
-                                "price": 280,
-                                "image": "products/product-16.jpg",
-                                "badge": "كروشيه 3D",
-                                "isHandmade": true,
-                                "description": "طوق رقبة هلالي فريد مشغول بالكروشيه اليدوي ومطعم بصف من وحدات الورد ثلاثية الأبعاد بالأصفر والوردي والأزرق مع شراشيب كروشيه صفراء تتدلى على الصدر.",
-                                "sizes": []
-                },
-                {
-                                "id": 40,
-                                "name": "معلقة حائط دريم كاتشر كروشيه بنفسجي وأوف وايت",
-                                "category": "accessories",
-                                "category_ar": "إكسسوارات وحقائب",
-                                "price": 260,
-                                "image": "products/product-20.jpg",
-                                "badge": "ديكور يدوي",
-                                "isHandmade": true,
-                                "description": "صائدة أحلام (دريم كاتشر) يدوية الصنع متقنة من الكروشيه الدائري المفرغ باللونين البنفسجي والأوف وايت، مع شرائط كروشيه متدلية محلاة بأوراق شجر وحبات خشبية.",
-                                "sizes": []
-                }
-],
-            
+            products: [], catalogSource: "pending",
+
             get filteredProducts() {
                 let list = (this.products || []).filter(p => !p.hidden);
+                if(this.activeCollection) list=list.filter(p=>this.collectionMatches(p,this.activeCollection));
+                if(this.favoritesOnly) list=list.filter(p=>this.saved.includes(p.id));
+                if(this.sizeFilter) list=list.filter(p=>(p.sizes||[]).includes(this.sizeFilter));
+                if(this.maxPrice) list=list.filter(p=>Number(p.price)<=Number(this.maxPrice));
+                if(this.stockFilter==='confirmed') list=list.filter(p=>this.catalogSource==='live'&&Number.isInteger(p.stock)&&p.stock>0);
+                if(this.stockFilter==='inquiry') list=list.filter(p=>p.stock==null||this.catalogSource!=='live'&&p.stock!==0);
+                if(this.stockFilter==='unavailable') list=list.filter(p=>p.stock===0);
                 if (this.activeCategory !== 'all') {
                     list = list.filter(p => p.category === this.activeCategory);
                 }
                 if (this.searchQuery && this.searchQuery.trim() !== '') {
-                    const q = this.searchQuery.trim().toLowerCase();
-                    list = list.filter(p => 
-                        (p.name && p.name.toLowerCase().includes(q)) || 
-                        (p.description && p.description.toLowerCase().includes(q)) || 
-                        (p.category_ar && p.category_ar.includes(q))
-                    );
+                    const words = this.normalizeSearch(this.searchQuery).split(/\s+/).filter(Boolean);
+                    list = list.filter(p=>{
+                        const fields=this.normalizeSearch([p.name,p.description,p.category_ar, p.id].join(' '));
+                        return words.every(word=>/^\d+$/.test(word)?String(p.id)===word.replace(/^0+(?=\d)/,''):fields.includes(word));
+                    });
                 }
+                if (this.sortOrder === 'price-asc') list.sort((a,b)=>Number(a.price)-Number(b.price));
+                else if(this.sortOrder === 'price-desc') list.sort((a,b)=>Number(b.price)-Number(a.price));
                 return list;
             },
+            resetFilters(){this.searchQuery="";this.activeCategory="all";this.activeCollection="";this.sortOrder="featured";this.sizeFilter="";this.maxPrice="";this.stockFilter="";this.favoritesOnly=false;this.displayLimit=12},
+            normalizeSearch(value){return String(value||"").toLowerCase().trim().replace(/[٠-٩۰-۹]/g,d=>String("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹".indexOf(d)%10)).replace(/ـ/g,"").replace(/[\u064B-\u065F\u0670]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")},
+            collectionMatches(p,id){const text=this.normalizeSearch(p.name||'');if(id==='crochet')return /كروشيه|تريكو/.test(text);if(id==='embroidery')return /مطرز|تطريز|سيرما/.test(text);if(id==='art')return /مرسوم|فلكلوري|الفلكلوري|النوبه|رسوم/.test(text);if(id==='gifts')return ['scarves','accessories'].includes(p.category)&&Number(p.price)<=500;return false},
+            get curatedCollections(){const defs=[{id:'art',title:'رسوم وفن',preferredId:1},{id:'embroidery',title:'تطريز وتفاصيل',preferredId:3},{id:'crochet',title:'كروشيه وتريكو',preferredId:20},{id:'gifts',title:'اختيارات للهدايا حتى 500 ج.م',preferredId:25}];return defs.map(c=>{const list=this.products.filter(p=>!p.hidden&&this.collectionMatches(p,c.id));const picked=list.find(p=>p.id===c.preferredId)||list[0];return {...c,count:list.length,image:picked?.image||'logo.jpg'}})},
+            get collectionTitle(){return this.curatedCollections.find(c=>c.id===this.activeCollection)?.title||''},
+            selectCollection(id){if(id&&!this.curatedCollections.some(c=>c.id===id))return;this.resetFilters();this.activeCollection=id;document.getElementById('products')?.scrollIntoView({behavior:'smooth'})},
+            get recentProducts(){return this.recentIds.map(id=>this.products.find(p=>p.id===id&&!p.hidden)).filter(Boolean).slice(0,8)},
+            rememberProduct(p){if(!p||p.hidden||!Number.isInteger(p.id))return;this.recentIds=[p.id,...this.recentIds.filter(id=>id!==p.id)].slice(0,8);try{localStorage.setItem('tasbeha_recent',JSON.stringify(this.recentIds))}catch{}},
+            clearRecent(){this.recentIds=[];try{localStorage.removeItem('tasbeha_recent')}catch{}},
+            get heroProduct(){return this.products.find(p=>p.id===1&&!p.hidden&&p.stock!==0)||this.products.find(p=>!p.hidden&&p.stock!==0)||null},
+            get availableSizes(){return [...new Set(this.products.filter(p=>!p.hidden).flatMap(p=>p.sizes||[]))]},
+            toggleSaved(p){this.saved=this.saved.includes(p.id)?this.saved.filter(id=>id!==p.id):[...this.saved,p.id];try{localStorage.setItem('tasbeha_saved',JSON.stringify(this.saved))}catch{}},
+            get productLink(){return new URL('/p/'+(this.selectedProduct?.id||''),window.location.href).href},
+            async copyProductLink(){try{await navigator.clipboard.writeText(this.productLink);this.showToast('تم نسخ رابط القطعة')}catch{this.showToast('استخدمي زر مشاركة واتساب')}},
+            availabilityText(p){return p?.stock===0?'غير متاح حالياً':this.catalogSource!=='live'||p?.stock==null?'التوفر عند التأكيد على واتساب':'متاح'},
+            inStock(p){return p && !p.hidden && p.stock!==0},
+            get cartPriceChanged(){return this.catalogSource==='live'&&this.cart.some(i=>{const p=this.products.find(q=>q.id===i.id);return this.inStock(p)&&i.price!==p.price})},
+            get cartRequiresConfirmation(){return this.cart.some(i=>{const p=this.products.find(q=>q.id===i.id);return p?.stock==null||String(i.size||'').startsWith('تفصيل خاص')})},
+            acceptCurrentPrices(){if(this.catalogSource!=='live')return;this.cart=this.cart.map(i=>{const p=this.products.find(q=>q.id===i.id);return this.inStock(p)?{...p,qty:i.qty,size:i.size}:i});this.saveCart();this.cartNotice='تم تحديث الأسعار؛ راجعي الإجمالي قبل الطلب.'},
+            async refreshLiveCatalog(){try{const res=await fetch('/api/products',{cache:'no-store'});if(!res.ok)throw Error('Catalog unavailable');const data=await res.json();if(!Array.isArray(data))throw Error('Invalid catalog');this.products=data;this.catalogSource='live';return true}catch{this.catalogSource=this.products.length?'snapshot':'failed';return false}},
+            async startCheckout(){if(this.checkoutBusy)return;this.checkoutBusy=true;try{await this.refreshLiveCatalog();this.cartNotice=this.validateCart();if(this.cartNotice)return;this.orderReady=false;this.checkoutError='';this.cartOpen=false;this.checkoutOpen=true}finally{this.checkoutBusy=false}},
+            availableQty(p){return p.stock==null?99:Math.min(99,p.stock)},
+            validateCart(){if(this.catalogSource!=='live')return 'تعذّر تأكيد الكتالوج الآن. أعيدي تحميل الصفحة أو اسألي على واتساب.';const counts=new Map();for(const item of this.cart){const p=this.products.find(q=>q.id===item.id);if(!this.inStock(p))return 'هناك قطعة غير متوفرة. احذفيها من السلة.'; if(!Number.isInteger(item.qty)||item.qty<1)return 'راجعي الكمية.';counts.set(item.id,(counts.get(item.id)||0)+item.qty);if(counts.get(item.id)>this.availableQty(p))return 'الكمية أكبر من المتاح. راجعي السلة.';if(item.price!==p.price)return 'تغير سعر إحدى القطع. استخدمي زر تحديث الأسعار في السلة.';if((p.sizes||[]).length&&!String(item.size||'').startsWith('تفصيل خاص')&&!p.sizes.includes(item.size))return 'المقاس غير متاح حالياً. راجعي السلة.'}return ''},
+            canAdd(p,qty){return this.inStock(p)&&this.cart.filter(i=>i.id===p.id).reduce((a,i)=>a+i.qty,0)+qty<=this.availableQty(p)},
 
             // ==================== RECOMMENDATION ENGINE GETTERS ====================
             get modalRecommendations() {
@@ -1979,7 +1435,7 @@
                 const targetCat = target.category || '';
                 const affinities = CATEGORY_AFFINITY[targetCat] || {};
 
-                const candidates = this.products.filter(p => p && p.id !== target.id && !p.hidden);
+                const candidates = this.products.filter(p => p && p.id !== target.id && this.inStock(p));
 
                 const scored = candidates.map(p => {
                     let score = (affinities[p.category] || 1);
@@ -2015,12 +1471,12 @@
                 }
                 const activeCart = Array.isArray(this.cart) ? this.cart.filter(Boolean) : [];
                 const cartIds = new Set(activeCart.map(i => i.id));
-                
+
                 const resolveCat = (item) => item.category || (this.products.find(p => p && p.id === item.id) || {}).category || '';
 
                 const hasApparel = activeCart.some(i => ['dresses', 'abayas'].includes(resolveCat(i)));
                 const hasAccents = activeCart.some(i => ['scarves', 'accessories'].includes(resolveCat(i)));
-                
+
                 let catWeights = {};
                 if (hasApparel && !hasAccents) {
                     catWeights = { scarves: 7, accessories: 6, dresses: 1, abayas: 1 };
@@ -2029,11 +1485,11 @@
                 } else {
                     catWeights = { scarves: 6, accessories: 5, dresses: 2, abayas: 2 };
                 }
-                
+
                 const cartText = activeCart.map(i => (i.name || '') + ' ' + (i.description || '')).join(' ').toLowerCase();
                 const activeKeywords = THEME_KEYWORDS.filter(kw => cartText.includes(kw));
 
-                const candidates = this.products.filter(p => p && !cartIds.has(p.id) && !p.hidden);
+                const candidates = this.products.filter(p => p && !cartIds.has(p.id) && this.inStock(p));
 
                 const scored = candidates.map(p => {
                     let score = (catWeights[p.category] || 1);
@@ -2048,7 +1504,7 @@
                 });
 
                 scored.sort((a, b) => b.score - a.score || b.product.id - a.product.id);
-                
+
                 const result = [];
                 const catCounts = {};
                 for (const item of scored) {
@@ -2062,22 +1518,22 @@
                 }
                 return result;
             },
-            
+
             get displayedProducts() {
                 return this.filteredProducts.slice(0, this.displayLimit);
             },
-            
+
             get cartCount() {
                 return this.cart.reduce((sum, item) => sum + item.qty, 0);
             },
-            
+
             get cartTotal() {
                 return this.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
             },
-            
+
             get directWhatsAppLink() {
                 if (!this.selectedProduct) return '#';
-                let msg = `مرحباً براند تسبيحة 👋\nأود الاستفسار والطلب لقطعة:\n🛍️ *${this.selectedProduct.name}*\n💰 السعر: ${this.selectedProduct.price} ج.م (شحن مجاني 🎉)`;
+                let msg = `مرحباً براند تسبيحة 👋\nأود الاستفسار والطلب لقطعة:\n🛍️ *${this.selectedProduct.name}*\n💰 السعر: ${this.selectedProduct.price} ج.م (الشحن حسب التأكيد)`;
                 if (this.isCustomSize) {
                     msg += `\n✂️ *طلب تفصيل بمقاسات خاصة:*`;
                     if (this.customMeasurements.height) msg += `\n• الطول المطلوب: ${this.customMeasurements.height}`;
@@ -2091,44 +1547,48 @@
             },
 
             get whatsappOrderLink() {
-                let msg = `🛍️ *طلب جديد من موقع تسبيحة*\n\nكود الطلب: ${this.orderNumber}\n\n`;
+                let msg = '🛍️ *طلب استفسار وحجز من موقع تسبيحة (بانتظار التأكيد)*\n\n';
                 this.cart.forEach(item => {
-                    msg += `• ${item.name}`;
+                    msg += '• ' + item.name + ' (رقم المنتج: ' + item.id + ')';
                     if (item.size) msg += ` [${item.size}]`;
                     msg += ` × ${item.qty} = ${item.price * item.qty} ج.م\n`;
                 });
-                msg += `\n💰 *الإجمالي النهائي:* ${this.cartTotal} ج.م (الدفع عند الاستلام)\n🚚 *الشحن:* مجاناً لكافة المحافظات (عرض الافتتاح 🎉)\n`;
+                msg += `\n💰 *إجمالي القطع:* ${this.cartTotal} ج.م (السعر والتوفر والدفع تؤكد مع الفريق)\n🚚 *الشحن:* يُؤكد مع تسبيحة\n`;
                 msg += `\n👤 *الاسم:* ${this.checkout.name}`;
                 msg += `\n📱 *الموبايل:* ${this.checkout.phone}`;
                 msg += `\n📍 *العنوان:* ${this.checkout.city} — ${this.checkout.address}`;
                 if (this.checkout.notes) msg += `\n📝 *ملاحظات:* ${this.checkout.notes}`;
                 return `https://wa.me/201131304107?text=${encodeURIComponent(msg)}`;
             },
-            
+
             filterCategory(cat) {
                 this.activeCategory = cat;
+                this.activeCollection = "";
                 this.displayLimit = 12;
                 const section = document.getElementById('products');
                 if (section && window.scrollY < section.offsetTop - 150) {
                     section.scrollIntoView({ behavior: 'smooth' });
                 }
             },
-            
+
             openProduct(product) {
+                this.rememberProduct(product);
                 this.selectedProduct = product;
                 this.isCustomSize = false;
                 this.customMeasurements = { height: '', chest: '', notes: '' };
-                this.selectedSize = (product.sizes && product.sizes.length > 0) ? product.sizes[0] : '';
+                this.selectedSize = (product.sizes && product.sizes.length === 1) ? product.sizes[0] : '';
                 this.modalQty = 1;
                 this.productModal = true;
             },
-            
+
             quickWhatsApp(product) {
-                let msg = `مرحباً تسبيحة 👋\nأود طلب القطعة:\n🛍️ *${product.name}*\n💰 السعر: ${product.price} ج.م (شحن مجاني 🎉)`;
-                window.open(`https://wa.me/201131304107?text=${encodeURIComponent(msg)}`, '_blank');
+                let msg = `مرحباً تسبيحة 👋\nأود طلب القطعة:\n🛍️ *${product.name}*\n💰 السعر: ${product.price} ج.م (الشحن حسب التأكيد)`;
+                window.open(`https://wa.me/201131304107?text=${encodeURIComponent(msg)}`, '_blank','noopener,noreferrer');
             },
-            
+
             addToCart(product) {
+                if(!this.canAdd(product,1)){this.showToast("القطعة أو الكمية غير متاحة");return;}
+                if (Array.isArray(product.sizes) && product.sizes.length > 1) { this.openProduct(product); return; }
                 const defaultSize = (product.sizes && product.sizes.length > 0) ? product.sizes[0] : '';
                 const existing = this.cart.find(i => i.id === product.id && i.size === defaultSize);
                 if (existing) {
@@ -2139,9 +1599,12 @@
                 this.saveCart();
                 this.showToast('تمت إضافة "' + product.name + '" إلى السلة ✓');
             },
-            
+
             addToCartFromModal() {
                 const p = this.selectedProduct;
+                if (!p) return;
+                if(!this.canAdd(p,this.modalQty)){this.showToast("القطعة أو الكمية غير متاحة");return;}
+                if (!this.isCustomSize && Array.isArray(p.sizes) && p.sizes.length && !p.sizes.includes(this.selectedSize)) { this.showToast('اختاري المقاس أولاً'); return; }
                 let sizeLabel = this.selectedSize;
                 if (this.isCustomSize) {
                     let parts = [];
@@ -2160,40 +1623,74 @@
                 this.productModal = false;
                 this.showToast('تمت إضافة "' + p.name + '" إلى السلة ✓');
             },
-            
+
             updateQty(index, delta) {
+                const item=this.cart[index],p=this.products.find(q=>q.id===item.id); if(delta>0&&!this.canAdd(p,delta)){this.showToast("الكمية غير متاحة");return;}
                 this.cart[index].qty += delta;
                 if (this.cart[index].qty <= 0) {
                     this.cart.splice(index, 1);
                 }
                 this.saveCart();
             },
-            
+
             removeFromCart(index) {
                 this.cart.splice(index, 1);
+                this.cartNotice='';
                 this.saveCart();
             },
-            
+
             saveCart() {
-                localStorage.setItem('tasbeha_cart', JSON.stringify(this.cart));
+                try{localStorage.setItem('tasbeha_cart',JSON.stringify(this.cart))}catch{}
             },
-            
-            placeOrder() {
-                this.orderNumber = 'TSB-' + Math.floor(100000 + Math.random() * 900000);
-                this.orderComplete = true;
-                this.showToast('تم تسجيل الطلب بنجاح! 🎉');
+
+            normalizeEgyptPhone(value) {
+                const digits = '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹';
+                let phone = String(value || '').trim().replace(/[٠-٩۰-۹]/g, d => String(digits.indexOf(d) % 10)).replace(/[\s()-]/g, '');
+                if (phone.startsWith('+20')) phone = '0' + phone.slice(3);
+                else if (phone.startsWith('0020')) phone = '0' + phone.slice(4);
+                else if (phone.startsWith('20')) phone = '0' + phone.slice(2);
+                return /^01[0125]\d{8}$/.test(phone) ? phone : '';
             },
-            
+
+            async placeOrder() {
+                if(this.checkoutBusy)return;
+                this.checkoutError = '';
+                if (!this.cart.length) { this.checkoutError = 'السلة فارغة، أضيفي قطعة قبل الطلب.'; return; }
+                this.checkoutBusy=true;try{await this.refreshLiveCatalog()}finally{this.checkoutBusy=false}
+                const cartError=this.validateCart(); if(cartError){this.checkoutError=cartError;return;}
+                const phone = this.normalizeEgyptPhone(this.checkout.phone);
+                if (!this.checkout.name.trim() || !this.checkout.city.trim() || !this.checkout.address.trim() || !phone) {
+                    this.checkoutError = 'راجعي الاسم والمحافظة والعنوان ورقم الجوال المصري (11 رقماً).';
+                    return;
+                }
+                this.checkout.name = this.checkout.name.trim();
+                this.checkout.phone = phone;
+                this.checkout.address = this.checkout.address.trim();
+                this.preparedOrderLink = this.whatsappOrderLink;
+                this.orderReady = true;
+                window.open(this.preparedOrderLink, '_blank', 'noopener,noreferrer');
+            },
+
             submitContact() {
-                this.showToast('تم إرسال رسالتك بنجاح! سيتواصل معكِ فريق تسبيحة قريباً ✨');
-                this.contactForm = { name: '', phone: '', message: '' };
+                this.contactError = '';
+                this.contactReady = false;
+                const phone = this.normalizeEgyptPhone(this.contactForm.phone);
+                const name = this.contactForm.name.trim(), message = this.contactForm.message.trim();
+                if (!name || !message || !phone) {
+                    this.contactError = 'راجعي الاسم والرسالة ورقم الجوال المصري (11 رقماً).';
+                    return;
+                }
+                const text = 'مرحباً تسبيحة، لدي استفسار من الموقع.\nالاسم: ' + name + '\nالموبايل: ' + phone + '\nالرسالة: ' + message;
+                this.preparedContactLink = 'https://wa.me/201131304107?text=' + encodeURIComponent(text);
+                this.contactReady = true;
+                window.open(this.preparedContactLink, '_blank', 'noopener,noreferrer');
             },
-            
+
             showToast(msg) {
                 this.toast = { show: true, message: msg };
                 setTimeout(() => { this.toast.show = false; }, 3500);
             },
-            
+
             init() {
                 // Scroll reveal animation observer (guarded for non-DOM environments)
                 if (typeof window !== 'undefined' && typeof document !== 'undefined' && 'IntersectionObserver' in window) {
@@ -2204,25 +1701,16 @@
                             }
                         });
                     }, { threshold: 0.1 });
-                    
+
                     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
                 }
 
                 // Asynchronously synchronize catalog from /products.json if in browser
                 if (typeof window !== 'undefined' && typeof fetch === 'function') {
-                    fetch('/products.json')
-                        .then(res => {
-                            if (!res.ok) throw new Error('HTTP ' + res.status);
-                            return res.json();
-                        })
-                        .then(data => {
-                            if (Array.isArray(data) && data.length > 0) {
-                                this.products = data;
-                            }
-                        })
-                        .catch(err => {
-                            // Fallback silently to embedded array
-                        });
+                    const readCatalog=async(url)=>{const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('Catalog unavailable');const data=await res.json();if(!Array.isArray(data))throw new Error('Invalid catalog');return data};
+                    readCatalog('/api/products').then(data=>({data,source:'live'})).catch(()=>readCatalog('/products.json').then(data=>({data,source:'snapshot'})))
+                        .then(({data,source})=>{this.products=data;this.catalogSource=source;const id=Number(new URL(window.location.href).searchParams.get("product"));const picked=data.find(p=>p.id===id&&!p.hidden);if(picked)this.openProduct(picked)})
+                        .catch(()=>{this.catalogSource='failed';});
                 }
             }
         }
